@@ -28,11 +28,11 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. .env 文件不会被 git 追踪（在 .gitignore 中）
   4. keyword_list.txt 包含深圳和广州所有地铁线路名称和站点名称，格式正确
   5. `pip install -r requirements.txt` 可安装所有必要依赖
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 01-01: TBD
-- [ ] 01-02: TBD
+- [ ] 01-01-PLAN.md — 修复 settings.py（语法错误 + Cookie 迁移 + 依赖更新 + 测试）
+- [ ] 01-02-PLAN.md — 创建完整关键词文件 keyword_list.txt + 测试
 
 ### Phase 2: 防封体系建设
 **Goal**: 爬虫具备完整的反封禁能力，可以安全地进行大规模搜索
@@ -69,6 +69,6 @@ Phases execute in numeric order: 1 → 2 → 3
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. 基础修复与关键词准备 | 0/0 | Not started | - |
+| 1. 基础修复与关键词准备 | 0/2 | Planning complete | - |
 | 2. 防封体系建设 | 0/0 | Not started | - |
 | 3. 断点续爬与端到端验证 | 0/0 | Not started | - |
