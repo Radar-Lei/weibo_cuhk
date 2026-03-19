@@ -12,12 +12,10 @@
 
 ### Validated
 
-(None yet — ship to validate)
+- [x] 准备完整的关键词列表（深圳+广州所有地铁线路名称、站点名称） — Validated in Phase 1: 基础修复与关键词准备
+- [x] Cookie 从 settings.py 迁移到 .env 文件，并确保 .env 在 .gitignore 中 — Validated in Phase 1: 基础修复与关键词准备
 
 ### Active
-
-- [ ] 准备完整的关键词列表（深圳+广州所有地铁线路名称、站点名称）
-- [ ] Cookie 从 settings.py 迁移到 .env 文件，并确保 .env 在 .gitignore 中
 - [ ] 保守防封策略：15-20秒延迟 + 随机抖动 + 请求头轮换
 - [ ] 断点续爬：已完成的关键词+日期分片自动跳过
 - [ ] 爬虫运行后自动监控，遇到问题自动修复
@@ -35,7 +33,7 @@
 - 项目基于 dataabc/weibo-search 开源项目，已有完整的搜索爬虫架构
 - 搜索日期范围：2025-11-01 ~ 2026-01-31
 - 已有微博 Cookie（需迁移到 .env）
-- settings.py 第24行有语法错误（中文逗号），需修复
+- ~~settings.py 第24行有语法错误（中文逗号），需修复~~ — Fixed in Phase 1
 - 爬虫支持递归细化搜索策略（按天→按小时→按地区→按城市）
 
 ## Constraints
@@ -49,9 +47,9 @@
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
-| 使用外部关键词文件而非内嵌列表 | 关键词数量多（数百个站点），便于维护 | — Pending |
+| 使用外部关键词文件而非内嵌列表 | 关键词数量多（数百个站点），便于维护 | ✓ Phase 1 |
 | 保守爬取策略 (15-20s + 抖动) | 用户明确要求账号安全优先 | — Pending |
 | 断点续爬机制 | 关键词多、日期范围大，需支持中断恢复 | — Pending |
 
 ---
-*Last updated: 2026-03-19 after initialization*
+*Last updated: 2026-03-20 after Phase 1 completion*
