@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-stopped_at: Completed 02-02-PLAN.md
-last_updated: "2026-03-19T17:04:53.719Z"
+stopped_at: Completed 03-01-PLAN.md
+last_updated: "2026-03-19T17:29:00.270Z"
 progress:
   total_phases: 3
   completed_phases: 2
-  total_plans: 4
-  completed_plans: 4
+  total_plans: 6
+  completed_plans: 5
 ---
 
 # Project State
@@ -19,12 +19,12 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-19)
 
 **Core value:** 安全、完整地采集深圳和广州地铁相关微博数据，不触发微博账号封禁
-**Current focus:** Phase 02 — anti-ban-system
+**Current focus:** Phase 03 — checkpoint-e2e
 
 ## Current Position
 
-Phase: 02 (anti-ban-system) — COMPLETE
-Plan: 2 of 2 (all done)
+Phase: 03 (checkpoint-e2e) — EXECUTING
+Plan: 2 of 2
 
 ## Performance Metrics
 
@@ -50,6 +50,7 @@ Plan: 2 of 2 (all done)
 | Phase 01 P02 | 6min | 2 tasks | 2 files |
 | Phase 02 P01 | 3min | 1 tasks | 3 files |
 | Phase 02 P02 | 4min | 1 tasks | 3 files |
+| Phase 03 P01 | 4min | 2 tasks | 4 files |
 
 ## Accumulated Context
 
@@ -65,6 +66,8 @@ Recent decisions affecting current work:
 - [Phase 02]: Use fake-useragent directly instead of scrapy-fake-useragent wrapper for flexibility
 - [Phase 02]: Backoff via spider.download_delay modification (non-blocking) instead of time.sleep
 - [Phase 02]: Cookie validation uses passport.weibo.com redirect detection + page structure check
+- [Phase 03]: Mark shard complete on parse_by_day first callback (pragmatic tradeoff per RESEARCH.md)
+- [Phase 03]: Refactor _generate_search_requests to day-level iteration for per-day checkpoint granularity
 
 ### Pending Todos
 
@@ -77,6 +80,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-19T17:04:53.716Z
-Stopped at: Completed 02-02-PLAN.md
+Last session: 2026-03-19T17:29:00.267Z
+Stopped at: Completed 03-01-PLAN.md
 Resume file: None

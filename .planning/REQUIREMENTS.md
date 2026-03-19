@@ -31,13 +31,13 @@
 
 ### 断点续爬 (RESUME)
 
-- [ ] **RESUME-01**: 实现基于文件的进度记录，记录已完成的 (keyword, date) 组合
-- [ ] **RESUME-02**: 爬虫启动时自动加载进度文件，跳过已完成的分片
-- [ ] **RESUME-03**: 每完成一个 (keyword, date) 分片后立即持久化进度
+- [x] **RESUME-01**: 实现基于文件的进度记录，记录已完成的 (keyword, date) 组合
+- [x] **RESUME-02**: 爬虫启动时自动加载进度文件，跳过已完成的分片
+- [x] **RESUME-03**: 每完成一个 (keyword, date) 分片后立即持久化进度
 
 ### 运行监控 (RUN)
 
-- [ ] **RUN-01**: 日志级别从 ERROR 提升到 INFO，记录关键运行信息
+- [x] **RUN-01**: 日志级别从 ERROR 提升到 INFO，记录关键运行信息
 - [ ] **RUN-02**: 爬虫可通过 `scrapy crawl search` 正常启动并输出 CSV 数据
 
 ## v2 Requirements
@@ -83,10 +83,10 @@
 | SAFE-03 | Phase 2 | Complete |
 | SAFE-04 | Phase 2 | Complete |
 | SAFE-05 | Phase 2 | Complete |
-| RESUME-01 | Phase 3 | Pending |
-| RESUME-02 | Phase 3 | Pending |
-| RESUME-03 | Phase 3 | Pending |
-| RUN-01 | Phase 3 | Pending |
+| RESUME-01 | Phase 3 | Complete |
+| RESUME-02 | Phase 3 | Complete |
+| RESUME-03 | Phase 3 | Complete |
+| RUN-01 | Phase 3 | Complete |
 | RUN-02 | Phase 3 | Pending |
 
 **Coverage:**
