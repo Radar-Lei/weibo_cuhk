@@ -14,11 +14,11 @@
 
 ### 关键词 (KW)
 
-- [ ] **KW-01**: 创建 keyword_list.txt，包含深圳所有地铁线路名称（如"1号线""罗宝线"等）
-- [ ] **KW-02**: keyword_list.txt 包含深圳所有地铁站点名称
-- [ ] **KW-03**: keyword_list.txt 包含广州所有地铁线路名称
-- [ ] **KW-04**: keyword_list.txt 包含广州所有地铁站点名称
-- [ ] **KW-05**: 关键词格式为"站点名 地铁"或"线路名"，确保搜索结果相关性
+- [x] **KW-01**: 创建 keyword_list.txt，包含深圳所有地铁线路名称（如"1号线""罗宝线"等）
+- [x] **KW-02**: keyword_list.txt 包含深圳所有地铁站点名称
+- [x] **KW-03**: keyword_list.txt 包含广州所有地铁线路名称
+- [x] **KW-04**: keyword_list.txt 包含广州所有地铁站点名称
+- [x] **KW-05**: 关键词格式为"站点名 地铁"或"线路名"，确保搜索结果相关性
 - [x] **KW-06**: settings.py 中 KEYWORD_LIST 指向 keyword_list.txt 文件
 
 ### 防封策略 (SAFE)
@@ -72,11 +72,11 @@
 | BASE-02 | Phase 1 | Complete |
 | BASE-03 | Phase 1 | Complete |
 | BASE-04 | Phase 1 | Complete |
-| KW-01 | Phase 1 | Pending |
-| KW-02 | Phase 1 | Pending |
-| KW-03 | Phase 1 | Pending |
-| KW-04 | Phase 1 | Pending |
-| KW-05 | Phase 1 | Pending |
+| KW-01 | Phase 1 | Complete |
+| KW-02 | Phase 1 | Complete |
+| KW-03 | Phase 1 | Complete |
+| KW-04 | Phase 1 | Complete |
+| KW-05 | Phase 1 | Complete |
 | KW-06 | Phase 1 | Complete |
 | SAFE-01 | Phase 2 | Pending |
 | SAFE-02 | Phase 2 | Pending |

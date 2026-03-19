@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-stopped_at: Completed 01-01-PLAN.md
-last_updated: "2026-03-19T16:37:02.344Z"
+stopped_at: Completed 01-02-PLAN.md
+last_updated: "2026-03-19T16:40:28.429Z"
 progress:
   total_phases: 3
-  completed_phases: 0
+  completed_phases: 1
   total_plans: 2
-  completed_plans: 1
+  completed_plans: 2
 ---
 
 # Project State
@@ -47,6 +47,7 @@ Plan: 2 of 2
 
 *Updated after each plan completion*
 | Phase 01 P01 | 3min | 2 tasks | 5 files |
+| Phase 01 P02 | 6min | 2 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -58,6 +59,7 @@ Recent decisions affecting current work:
 - [Roadmap]: 将 RUN-02 合并到 Phase 3 而非单独 Phase 4，因为 coarse 粒度下端到端验证是断点续爬的自然延伸
 - [Research]: scrapy-impersonate 在 Python 3.14 下兼容性待验证，Phase 2 规划时需确认
 - [Phase 01]: Cookie 通过 python-dotenv 加载，KEYWORD_LIST 改为文件路径引用
+- [Phase 01]: Cross-city duplicate stations deduplicated globally to avoid identical keyword strings
 
 ### Pending Todos
 
@@ -70,6 +72,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-19T16:37:02.342Z
-Stopped at: Completed 01-01-PLAN.md
+Last session: 2026-03-19T16:40:28.426Z
+Stopped at: Completed 01-02-PLAN.md
 Resume file: None
