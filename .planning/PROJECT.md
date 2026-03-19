@@ -16,7 +16,7 @@
 - [x] Cookie 从 settings.py 迁移到 .env 文件，并确保 .env 在 .gitignore 中 — Validated in Phase 1: 基础修复与关键词准备
 
 ### Active
-- [ ] 保守防封策略：15-20秒延迟 + 随机抖动 + 请求头轮换
+- [x] 保守防封策略：15-20秒延迟 + 随机抖动 + 请求头轮换 — Validated in Phase 2: 防封体系建设
 - [ ] 断点续爬：已完成的关键词+日期分片自动跳过
 - [ ] 爬虫运行后自动监控，遇到问题自动修复
 - [ ] 数据输出为 CSV 格式，按关键词分目录存储
@@ -48,8 +48,8 @@
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
 | 使用外部关键词文件而非内嵌列表 | 关键词数量多（数百个站点），便于维护 | ✓ Phase 1 |
-| 保守爬取策略 (15-20s + 抖动) | 用户明确要求账号安全优先 | — Pending |
+| 保守爬取策略 (15-20s + 抖动) | 用户明确要求账号安全优先 | ✓ Phase 2 |
 | 断点续爬机制 | 关键词多、日期范围大，需支持中断恢复 | — Pending |
 
 ---
-*Last updated: 2026-03-20 after Phase 1 completion*
+*Last updated: 2026-03-20 after Phase 2 completion*
