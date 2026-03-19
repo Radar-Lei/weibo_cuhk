@@ -43,10 +43,11 @@ Plans:
   2. 每次请求使用随机 User-Agent，不再使用固定 UA
   3. 爬虫启动时自动检测 Cookie 有效性，Cookie 失效时给出明确提示而非静默空跑
   4. 遇到 403/429 或登录页重定向时，爬虫自动指数退避而非继续请求
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 02-01: TBD
+- [ ] 02-01-PLAN.md — 配置请求延迟随机化 + UA 轮换中间件 + 封禁检测退避中间件
+- [ ] 02-02-PLAN.md — 移除 get_ip() 同步调用 + Cookie 启动验证
 
 ### Phase 3: 断点续爬与端到端验证
 **Goal**: 爬虫支持中断恢复，并通过端到端试爬验证整个采集流程
@@ -70,5 +71,5 @@ Phases execute in numeric order: 1 → 2 → 3
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. 基础修复与关键词准备 | 0/2 | Planning complete | - |
-| 2. 防封体系建设 | 0/0 | Not started | - |
+| 2. 防封体系建设 | 0/2 | Planning complete | - |
 | 3. 断点续爬与端到端验证 | 0/0 | Not started | - |
