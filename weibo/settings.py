@@ -11,7 +11,17 @@ NEWSPIDER_MODULE = 'weibo.spiders'
 COOKIES_ENABLED = False
 TELNETCONSOLE_ENABLED = False
 LOG_LEVEL = 'ERROR'
-DOWNLOAD_DELAY = 10
+DOWNLOAD_DELAY = 15
+RANDOMIZE_DOWNLOAD_DELAY = True
+
+DOWNLOADER_MIDDLEWARES = {
+    'scrapy.downloadermiddlewares.useragent.UserAgentMiddleware': None,
+    'weibo.middlewares.RandomUserAgentMiddleware': 400,
+    'weibo.middlewares.BanDetectionMiddleware': 540,
+}
+
+RETRY_HTTP_CODES = [500, 502, 503, 504, 522, 524, 408, 429]
+RETRY_TIMES = 3
 DEFAULT_REQUEST_HEADERS = {
     'Accept':
     'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
@@ -25,7 +35,7 @@ ITEM_PIPELINES = {
     # 'weibo.pipelines.MongoPipeline': 303,
     # 'weibo.pipelines.MyImagesPipeline': 304,
     # 'weibo.pipelines.MyVideoPipeline': 305
-},
+}
 # 如'keyword_list.txt'，txt文件中每个关键词占一行
 KEYWORD_LIST = 'keyword_list.txt'
 WEIBO_TYPE = 0
