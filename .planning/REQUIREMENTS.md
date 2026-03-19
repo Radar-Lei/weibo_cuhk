@@ -7,10 +7,10 @@
 
 ### 基础修复 (BASE)
 
-- [ ] **BASE-01**: 修复 settings.py 第24行全角逗号语法错误，使爬虫能正常启动
-- [ ] **BASE-02**: Cookie 从 settings.py 迁移到 .env 文件，通过 python-dotenv 加载
-- [ ] **BASE-03**: .env 文件已在 .gitignore 中（已满足），确认不会被提交到版本控制
-- [ ] **BASE-04**: 更新 requirements.txt，包含所有必要依赖（scrapy, python-dotenv, fake-useragent 等）
+- [x] **BASE-01**: 修复 settings.py 第24行全角逗号语法错误，使爬虫能正常启动
+- [x] **BASE-02**: Cookie 从 settings.py 迁移到 .env 文件，通过 python-dotenv 加载
+- [x] **BASE-03**: .env 文件已在 .gitignore 中（已满足），确认不会被提交到版本控制
+- [x] **BASE-04**: 更新 requirements.txt，包含所有必要依赖（scrapy, python-dotenv, fake-useragent 等）
 
 ### 关键词 (KW)
 
@@ -19,7 +19,7 @@
 - [ ] **KW-03**: keyword_list.txt 包含广州所有地铁线路名称
 - [ ] **KW-04**: keyword_list.txt 包含广州所有地铁站点名称
 - [ ] **KW-05**: 关键词格式为"站点名 地铁"或"线路名"，确保搜索结果相关性
-- [ ] **KW-06**: settings.py 中 KEYWORD_LIST 指向 keyword_list.txt 文件
+- [x] **KW-06**: settings.py 中 KEYWORD_LIST 指向 keyword_list.txt 文件
 
 ### 防封策略 (SAFE)
 
@@ -68,16 +68,16 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| BASE-01 | Phase 1 | Pending |
-| BASE-02 | Phase 1 | Pending |
-| BASE-03 | Phase 1 | Pending |
-| BASE-04 | Phase 1 | Pending |
+| BASE-01 | Phase 1 | Complete |
+| BASE-02 | Phase 1 | Complete |
+| BASE-03 | Phase 1 | Complete |
+| BASE-04 | Phase 1 | Complete |
 | KW-01 | Phase 1 | Pending |
 | KW-02 | Phase 1 | Pending |
 | KW-03 | Phase 1 | Pending |
 | KW-04 | Phase 1 | Pending |
 | KW-05 | Phase 1 | Pending |
-| KW-06 | Phase 1 | Pending |
+| KW-06 | Phase 1 | Complete |
 | SAFE-01 | Phase 2 | Pending |
 | SAFE-02 | Phase 2 | Pending |
 | SAFE-03 | Phase 2 | Pending |
