@@ -58,10 +58,11 @@ Plans:
   2. 每完成一个分片，进度立即持久化到文件（断电不丢失已完成进度）
   3. 日志输出包含关键运行信息（当前关键词、日期分片、已完成数量）
   4. 执行 `scrapy crawl search` 可正常输出 CSV 数据文件
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 03-01: TBD
+- [ ] 03-01-PLAN.md — 实现 checkpoint 断点续爬机制 + INFO 日志级别 + 测试
+- [ ] 03-02-PLAN.md — 端到端试爬验证（人工检查点）
 
 ## Progress
 
@@ -72,4 +73,4 @@ Phases execute in numeric order: 1 → 2 → 3
 |-------|----------------|--------|-----------|
 | 1. 基础修复与关键词准备 | 0/2 | Planning complete | - |
 | 2. 防封体系建设 | 0/2 | Planning complete | - |
-| 3. 断点续爬与端到端验证 | 0/0 | Not started | - |
+| 3. 断点续爬与端到端验证 | 0/2 | Planning complete | - |
