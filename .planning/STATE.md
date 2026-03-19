@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-stopped_at: Completed 01-02-PLAN.md
-last_updated: "2026-03-19T16:40:28.429Z"
+stopped_at: Completed 02-01-PLAN.md
+last_updated: "2026-03-19T17:03:04.601Z"
 progress:
   total_phases: 3
   completed_phases: 1
-  total_plans: 2
-  completed_plans: 2
+  total_plans: 4
+  completed_plans: 3
 ---
 
 # Project State
@@ -19,11 +19,11 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-19)
 
 **Core value:** 安全、完整地采集深圳和广州地铁相关微博数据，不触发微博账号封禁
-**Current focus:** Phase 01 — basic-fix-keywords
+**Current focus:** Phase 02 — anti-ban-system
 
 ## Current Position
 
-Phase: 01 (basic-fix-keywords) — EXECUTING
+Phase: 02 (anti-ban-system) — EXECUTING
 Plan: 2 of 2
 
 ## Performance Metrics
@@ -48,6 +48,7 @@ Plan: 2 of 2
 *Updated after each plan completion*
 | Phase 01 P01 | 3min | 2 tasks | 5 files |
 | Phase 01 P02 | 6min | 2 tasks | 2 files |
+| Phase 02 P01 | 3min | 1 tasks | 3 files |
 
 ## Accumulated Context
 
@@ -60,6 +61,8 @@ Recent decisions affecting current work:
 - [Research]: scrapy-impersonate 在 Python 3.14 下兼容性待验证，Phase 2 规划时需确认
 - [Phase 01]: Cookie 通过 python-dotenv 加载，KEYWORD_LIST 改为文件路径引用
 - [Phase 01]: Cross-city duplicate stations deduplicated globally to avoid identical keyword strings
+- [Phase 02]: Use fake-useragent directly instead of scrapy-fake-useragent wrapper for flexibility
+- [Phase 02]: Backoff via spider.download_delay modification (non-blocking) instead of time.sleep
 
 ### Pending Todos
 
@@ -72,6 +75,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-19T16:40:28.426Z
-Stopped at: Completed 01-02-PLAN.md
+Last session: 2026-03-19T17:03:04.599Z
+Stopped at: Completed 02-01-PLAN.md
 Resume file: None

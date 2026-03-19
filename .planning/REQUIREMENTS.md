@@ -23,11 +23,11 @@
 
 ### 防封策略 (SAFE)
 
-- [ ] **SAFE-01**: DOWNLOAD_DELAY 设为 15 秒，启用 RANDOMIZE_DOWNLOAD_DELAY（0.5x-1.5x 随机化）
-- [ ] **SAFE-02**: 实现 User-Agent 轮换中间件，每次请求随机选取浏览器 UA
+- [x] **SAFE-01**: DOWNLOAD_DELAY 设为 15 秒，启用 RANDOMIZE_DOWNLOAD_DELAY（0.5x-1.5x 随机化）
+- [x] **SAFE-02**: 实现 User-Agent 轮换中间件，每次请求随机选取浏览器 UA
 - [ ] **SAFE-03**: 移除 get_ip() 同步请求调用，IP 字段留空（减少请求量和封禁风险）
 - [ ] **SAFE-04**: 爬虫启动前验证 Cookie 有效性，失效时提示用户更新
-- [ ] **SAFE-05**: 检测 HTTP 403/429 或重定向到登录页等封禁信号，触发自动退避（指数退避：30s→60s→120s→暂停）
+- [x] **SAFE-05**: 检测 HTTP 403/429 或重定向到登录页等封禁信号，触发自动退避（指数退避：30s→60s→120s→暂停）
 
 ### 断点续爬 (RESUME)
 
@@ -78,11 +78,11 @@
 | KW-04 | Phase 1 | Complete |
 | KW-05 | Phase 1 | Complete |
 | KW-06 | Phase 1 | Complete |
-| SAFE-01 | Phase 2 | Pending |
-| SAFE-02 | Phase 2 | Pending |
+| SAFE-01 | Phase 2 | Complete |
+| SAFE-02 | Phase 2 | Complete |
 | SAFE-03 | Phase 2 | Pending |
 | SAFE-04 | Phase 2 | Pending |
-| SAFE-05 | Phase 2 | Pending |
+| SAFE-05 | Phase 2 | Complete |
 | RESUME-01 | Phase 3 | Pending |
 | RESUME-02 | Phase 3 | Pending |
 | RESUME-03 | Phase 3 | Pending |
