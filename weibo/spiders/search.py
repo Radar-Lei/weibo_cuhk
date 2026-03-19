@@ -1,15 +1,18 @@
 # -*- coding: utf-8 -*-
+import json
 import os
 import re
 import sys
+import tempfile
 from datetime import datetime, timedelta
 from urllib.parse import unquote
 
 import scrapy
-
-import weibo.utils.util as util
+from scrapy import signals
 from scrapy.exceptions import CloseSpider
 from scrapy.utils.project import get_project_settings
+
+import weibo.utils.util as util
 from weibo.items import WeiboItem
 
 
@@ -42,6 +45,54 @@ class SearchSpider(scrapy.Spider):
     pymongo_error = False
     mysql_error = False
     pymysql_error = False
+
+    CHECKPOINT_FILE = 'checkpoint.json'
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self._completed_shards = self._load_checkpoint()
+
+    @classmethod
+    def from_crawler(cls, crawler, *args, **kwargs):
+        spider = super().from_crawler(crawler, *args, **kwargs)
+        crawler.signals.connect(spider._on_spider_closed,
+                                signal=signals.spider_closed)
+        return spider
+
+    def _on_spider_closed(self, reason):
+        self.logger.info('爬虫关闭 (reason=%s), 已完成分片: %d',
+                         reason, len(self._completed_shards))
+
+    def _load_checkpoint(self):
+        """加载已完成分片集合。"""
+        if os.path.isfile(self.CHECKPOINT_FILE):
+            with open(self.CHECKPOINT_FILE, 'r', encoding='utf-8') as f:
+                data = json.load(f)
+                return set(tuple(item) for item in data)
+        return set()
+
+    def _save_checkpoint(self):
+        """原子写入已完成分片到文件。"""
+        dir_name = os.path.dirname(os.path.abspath(self.CHECKPOINT_FILE))
+        fd, tmp_path = tempfile.mkstemp(dir=dir_name, suffix='.tmp')
+        try:
+            with os.fdopen(fd, 'w', encoding='utf-8') as f:
+                json.dump(list(self._completed_shards), f, ensure_ascii=False)
+            os.replace(tmp_path, self.CHECKPOINT_FILE)
+        except Exception:
+            os.unlink(tmp_path)
+            raise
+
+    def _mark_shard_complete(self, keyword, date):
+        """标记分片完成并立即持久化。"""
+        self._completed_shards.add((keyword, date))
+        self._save_checkpoint()
+        self.logger.info('分片完成: keyword=%s, date=%s (已完成 %d 个)',
+                         keyword, date, len(self._completed_shards))
+
+    def _is_shard_completed(self, keyword, date):
+        """检查分片是否已完成。"""
+        return (keyword, date) in self._completed_shards
 
     def start_requests(self):
         # SAFE-04: 先验证 Cookie 有效性
@@ -84,55 +135,107 @@ class SearchSpider(scrapy.Spider):
         self.logger.error('Cookie 验证请求失败: %s', failure.value)
 
     def _generate_search_requests(self):
-        """生成搜索请求（原 start_requests 逻辑）。"""
+        """生成搜索请求，按天拆分，跳过已完成分片。"""
         start_date = datetime.strptime(self.start_date, '%Y-%m-%d')
-        end_date = datetime.strptime(self.end_date,
-                                     '%Y-%m-%d') + timedelta(days=1)
-        start_str = start_date.strftime('%Y-%m-%d') + '-0'
-        end_str = end_date.strftime('%Y-%m-%d') + '-0'
+        end_date = datetime.strptime(self.end_date, '%Y-%m-%d')
+        total_shards = 0
+        skipped_shards = 0
+
         for keyword in self.keyword_list:
             if not self.settings.get('REGION') or '全部' in self.settings.get(
                     'REGION'):
-                base_url = 'https://s.weibo.com/weibo?q=%s' % keyword
-                url = base_url + self.weibo_type
-                url += self.contain_type
-                url += '&timescope=custom:{}:{}'.format(start_str, end_str)
-                yield scrapy.Request(url=url,
-                                     callback=self.parse,
-                                     meta={
-                                         'base_url': base_url,
-                                         'keyword': keyword
-                                     })
-            else:
-                for region in self.regions.values():
-                    base_url = (
-                        'https://s.weibo.com/weibo?q={}&region=custom:{}:1000'
-                    ).format(keyword, region['code'])
+                current_date = start_date
+                while current_date <= end_date:
+                    date_str = current_date.strftime('%Y-%m-%d')
+                    total_shards += 1
+
+                    if self._is_shard_completed(keyword, date_str):
+                        skipped_shards += 1
+                        self.logger.info('跳过已完成分片: keyword=%s, date=%s',
+                                         keyword, date_str)
+                        current_date += timedelta(days=1)
+                        continue
+
+                    start_str = date_str + '-0'
+                    next_date = current_date + timedelta(days=1)
+                    end_str = next_date.strftime('%Y-%m-%d') + '-0'
+
+                    base_url = 'https://s.weibo.com/weibo?q=%s' % keyword
                     url = base_url + self.weibo_type
                     url += self.contain_type
-                    url += '&timescope=custom:{}:{}'.format(start_str, end_str)
-                    # 获取一个省的搜索结果
-                    yield scrapy.Request(url=url,
-                                         callback=self.parse,
-                                         meta={
-                                             'base_url': base_url,
-                                             'keyword': keyword,
-                                             'province': region
-                                         })
+                    url += '&timescope=custom:{}:{}&page=1'.format(
+                        start_str, end_str)
+
+                    yield scrapy.Request(
+                        url=url,
+                        callback=self.parse_by_day,
+                        meta={
+                            'base_url': base_url,
+                            'keyword': keyword,
+                            'date': date_str,
+                        })
+
+                    current_date += timedelta(days=1)
+            else:
+                for region in self.regions.values():
+                    current_date = start_date
+                    while current_date <= end_date:
+                        date_str = current_date.strftime('%Y-%m-%d')
+                        total_shards += 1
+
+                        if self._is_shard_completed(keyword, date_str):
+                            skipped_shards += 1
+                            self.logger.info(
+                                '跳过已完成分片: keyword=%s, date=%s',
+                                keyword, date_str)
+                            current_date += timedelta(days=1)
+                            continue
+
+                        start_str = date_str + '-0'
+                        next_date = current_date + timedelta(days=1)
+                        end_str = next_date.strftime('%Y-%m-%d') + '-0'
+
+                        base_url = (
+                            'https://s.weibo.com/weibo?q={}&region=custom:{}:1000'
+                        ).format(keyword, region['code'])
+                        url = base_url + self.weibo_type
+                        url += self.contain_type
+                        url += '&timescope=custom:{}:{}&page=1'.format(
+                            start_str, end_str)
+
+                        yield scrapy.Request(
+                            url=url,
+                            callback=self.parse_by_day,
+                            meta={
+                                'base_url': base_url,
+                                'keyword': keyword,
+                                'date': date_str,
+                                'province': region,
+                            })
+
+                        current_date += timedelta(days=1)
+
+        self.logger.info('分片统计: 总计 %d, 跳过 %d, 待爬 %d',
+                         total_shards, skipped_shards,
+                         total_shards - skipped_shards)
 
     def check_environment(self):
         """判断配置要求的软件是否已安装"""
         if self.pymongo_error:
-            print('系统中可能没有安装pymongo库，请先运行 pip install pymongo ，再运行程序')
+            self.logger.error(
+                '系统中可能没有安装pymongo库，请先运行 pip install pymongo ，再运行程序')
             raise CloseSpider()
         if self.mongo_error:
-            print('系统中可能没有安装或启动MongoDB数据库，请先根据系统环境安装或启动MongoDB，再运行程序')
+            self.logger.error(
+                '系统中可能没有安装或启动MongoDB数据库，请先根据系统环境安装或启动MongoDB，再运行程序')
             raise CloseSpider()
         if self.pymysql_error:
-            print('系统中可能没有安装pymysql库，请先运行 pip install pymysql ，再运行程序')
+            self.logger.error(
+                '系统中可能没有安装pymysql库，请先运行 pip install pymysql ，再运行程序')
             raise CloseSpider()
         if self.mysql_error:
-            print('系统中可能没有安装或正确配置MySQL数据库，请先根据系统环境安装或配置MySQL，再运行程序')
+            self.logger.error(
+                '系统中可能没有安装或正确配置MySQL数据库，请先根据系统环境安装或配置MySQL，再运行程序')
             raise CloseSpider()
 
     def parse(self, response):
@@ -143,7 +246,7 @@ class SearchSpider(scrapy.Spider):
             '//div[@class="card card-no-result s-pt20b40"]')
         page_count = len(response.xpath('//ul[@class="s-scroll"]/li'))
         if is_empty:
-            print('当前页面搜索结果为空')
+            self.logger.info('当前页面搜索结果为空')
         elif page_count < self.further_threshold:
             # 解析当前页面
             for weibo in self.parse_weibo(response):
@@ -182,12 +285,17 @@ class SearchSpider(scrapy.Spider):
         base_url = response.meta.get('base_url')
         keyword = response.meta.get('keyword')
         province = response.meta.get('province')
+        date = response.meta.get('date')
+
+        # 标记分片完成（在首次回调时即标记）
+        if date and keyword:
+            self._mark_shard_complete(keyword, date)
+
         is_empty = response.xpath(
             '//div[@class="card card-no-result s-pt20b40"]')
-        date = response.meta.get('date')
         page_count = len(response.xpath('//ul[@class="s-scroll"]/li'))
         if is_empty:
-            print('当前页面搜索结果为空')
+            self.logger.info('当前页面搜索结果为空')
         elif page_count < self.further_threshold:
             # 解析当前页面
             for weibo in self.parse_weibo(response):
@@ -234,7 +342,7 @@ class SearchSpider(scrapy.Spider):
         end_time = response.meta.get('end_time')
         page_count = len(response.xpath('//ul[@class="s-scroll"]/li'))
         if is_empty:
-            print('当前页面搜索结果为空')
+            self.logger.info('当前页面搜索结果为空')
         elif page_count < self.further_threshold:
             # 解析当前页面
             for weibo in self.parse_weibo(response):
@@ -275,7 +383,7 @@ class SearchSpider(scrapy.Spider):
         province = response.meta.get('province')
         page_count = len(response.xpath('//ul[@class="s-scroll"]/li'))
         if is_empty:
-            print('当前页面搜索结果为空')
+            self.logger.info('当前页面搜索结果为空')
         elif page_count < self.further_threshold:
             # 解析当前页面
             for weibo in self.parse_weibo(response):
@@ -313,7 +421,7 @@ class SearchSpider(scrapy.Spider):
         is_empty = response.xpath(
             '//div[@class="card card-no-result s-pt20b40"]')
         if is_empty:
-            print('当前页面搜索结果为空')
+            self.logger.info('当前页面搜索结果为空')
         else:
             for weibo in self.parse_weibo(response):
                 self.check_environment()
@@ -450,7 +558,7 @@ class SearchSpider(scrapy.Spider):
                 try:
                     reposts_count = re.findall(r'\d+.*', reposts_count)
                 except TypeError:
-                    print(
+                    self.logger.error(
                         "无法解析转发按钮，可能是 1) 网页布局有改动 2) cookie无效或已过期。\n"
                         "请在 https://github.com/dataabc/weibo-search 查看文档，以解决问题，"
                     )
@@ -561,5 +669,5 @@ class SearchSpider(scrapy.Spider):
                     yield {'weibo': retweet, 'keyword': keyword}
                     weibo['retweet_id'] = retweet['id']
                 weibo["ip"] = ""
-                print(weibo)
+                self.logger.debug('%s', weibo)
                 yield {'weibo': weibo, 'keyword': keyword}
