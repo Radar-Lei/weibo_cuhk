@@ -87,7 +87,7 @@
 | RESUME-02 | Phase 3 | Pending |
 | RESUME-03 | Phase 3 | Pending |
 | RUN-01 | Phase 3 | Pending |
-| RUN-02 | Phase 4 | Pending |
+| RUN-02 | Phase 3 | Pending |
 
 **Coverage:**
 - v1 requirements: 20 total
@@ -96,4 +96,4 @@
 
 ---
 *Requirements defined: 2026-03-19*
-*Last updated: 2026-03-19 after initial definition*
+*Last updated: 2026-03-20 after roadmap creation*
