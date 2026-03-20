@@ -311,3 +311,6 @@ cython_debug/
 
 # Checkpoint file (runtime state)
 checkpoint.json
+results/
+.venv/
+.planning/
