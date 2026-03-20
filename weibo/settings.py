@@ -38,6 +38,11 @@ ITEM_PIPELINES = {
 }
 # 如'keyword_list.txt'，txt文件中每个关键词占一行
 KEYWORD_LIST = 'keyword_list.txt'
+# 城市关键词配置（优先于 KEYWORD_LIST）
+CITY_KEYWORDS = {
+    'shenzhen': 'keywords_shenzhen.txt',
+    'guangzhou': 'keywords_guangzhou.txt',
+}
 WEIBO_TYPE = 0
 CONTAIN_TYPE = 0
 REGION = ['全部']

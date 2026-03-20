@@ -1,18 +1,56 @@
-"""Tests for keyword_list.txt completeness and format."""
+"""Tests for keyword files completeness and format."""
 import os
 
 
-def _load_keywords():
-    """加载关键词文件，返回关键词列表。"""
-    path = os.path.join(os.path.dirname(__file__), '..', 'keyword_list.txt')
+def _load_city_keywords(city_file):
+    """加载单个城市关键词文件，返回关键词列表。"""
+    path = os.path.join(os.path.dirname(__file__), '..', city_file)
     with open(path, 'r', encoding='utf-8') as f:
         return [line.strip() for line in f if line.strip()]
 
 
-def test_file_exists():
-    """keyword_list.txt 文件存在。"""
+def _load_keywords():
+    """加载全部关键词（从两个城市文件合并），返回关键词列表。"""
+    shenzhen = _load_city_keywords('keywords_shenzhen.txt')
+    guangzhou = _load_city_keywords('keywords_guangzhou.txt')
+    return shenzhen + guangzhou
+
+
+def test_shenzhen_file_exists():
+    """keywords_shenzhen.txt 文件存在。"""
+    path = os.path.join(os.path.dirname(__file__), '..', 'keywords_shenzhen.txt')
+    assert os.path.exists(path), "keywords_shenzhen.txt should exist in project root"
+
+
+def test_guangzhou_file_exists():
+    """keywords_guangzhou.txt 文件存在。"""
+    path = os.path.join(os.path.dirname(__file__), '..', 'keywords_guangzhou.txt')
+    assert os.path.exists(path), "keywords_guangzhou.txt should exist in project root"
+
+
+def test_city_files_exist():
+    """keyword_list.txt 原始文件仍然存在（向后兼容）。"""
     path = os.path.join(os.path.dirname(__file__), '..', 'keyword_list.txt')
-    assert os.path.exists(path), "keyword_list.txt should exist in project root"
+    assert os.path.exists(path), "keyword_list.txt should still exist for backward compatibility"
+
+
+def test_city_keywords_no_overlap():
+    """两个城市关键词文件无重叠关键词。"""
+    shenzhen = set(_load_city_keywords('keywords_shenzhen.txt'))
+    guangzhou = set(_load_city_keywords('keywords_guangzhou.txt'))
+    overlap = shenzhen & guangzhou
+    assert len(overlap) == 0, f"Found overlap between city files: {overlap}"
+
+
+def test_city_keywords_combined_count():
+    """合并后总数与原 keyword_list.txt 一致。"""
+    combined = _load_keywords()
+    # 加载原始文件进行比较
+    path = os.path.join(os.path.dirname(__file__), '..', 'keyword_list.txt')
+    with open(path, 'r', encoding='utf-8') as f:
+        original = [line.strip() for line in f if line.strip()]
+    assert len(combined) == len(original), \
+        f"Combined count {len(combined)} != original count {len(original)}"
 
 
 def test_no_duplicates():
@@ -38,7 +76,6 @@ def test_shenzhen_lines():
 def test_shenzhen_stations():
     """KW-02: 包含深圳地铁站点名称（抽样检查关键站点）。"""
     keywords = set(_load_keywords())
-    # 抽样检查各线路的代表性站点
     sample_stations = [
         '罗湖 地铁',      # 1号线
         '赤湾 地铁',      # 2号线
@@ -60,7 +97,6 @@ def test_shenzhen_stations():
         assert station in keywords, f"Missing Shenzhen station: {station}"
     # 检查站点总数（深圳去重后约 350+）
     sz_stations = [k for k in keywords if k.endswith(' 地铁') and not k.startswith('广')]
-    # 宽松检查：至少 300 个深圳站点
     assert len(sz_stations) >= 300, \
         f"Expected >= 300 Shenzhen stations, got {len(sz_stations)}"
 
@@ -101,9 +137,8 @@ def test_guangzhou_stations():
     ]
     for station in sample_stations:
         assert station in keywords, f"Missing Guangzhou station: {station}"
-    # 检查站点总数（广州去重后约 280+）
-    gz_keywords = _load_keywords()
     # 总关键词至少 600
+    gz_keywords = _load_keywords()
     assert len(gz_keywords) >= 600, \
         f"Expected >= 600 total keywords, got {len(gz_keywords)}"
 
@@ -115,10 +150,9 @@ def test_keyword_format():
         assert kw.strip() == kw, f"Keyword has leading/trailing whitespace: '{kw}'"
         assert len(kw) > 0, "Empty keyword found"
         assert not kw.startswith('#'), f"Comment line found in keywords: {kw}"
-        # 每个关键词要么是线路名，要么是"站名 地铁"格式
-        is_line = '地铁' in kw and '号线' in kw  # 如 "深圳地铁1号线"
-        is_line_alias = kw.startswith('深圳地铁') or kw.startswith('广州地铁')  # 别名线路
-        is_special_line = kw in ('广佛线',)  # 特殊线路名
-        is_station = kw.endswith(' 地铁')  # 如 "罗湖 地铁"
+        is_line = '地铁' in kw and '号线' in kw
+        is_line_alias = kw.startswith('深圳地铁') or kw.startswith('广州地铁')
+        is_special_line = kw in ('广佛线',)
+        is_station = kw.endswith(' 地铁')
         assert is_line or is_line_alias or is_special_line or is_station, \
             f"Keyword doesn't match expected format: '{kw}'"

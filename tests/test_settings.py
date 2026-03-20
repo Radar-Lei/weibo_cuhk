@@ -42,9 +42,27 @@ def test_requirements_complete():
 
 
 def test_keyword_list_is_file():
-    """KW-06: KEYWORD_LIST 指向 keyword_list.txt 文件路径。"""
+    """KW-06: KEYWORD_LIST 指向 keyword_list.txt 文件路径（向后兼容）。"""
     with open('weibo/settings.py', 'r', encoding='utf-8') as f:
         content = f.read()
     assert "KEYWORD_LIST = 'keyword_list.txt'" in content or \
            'KEYWORD_LIST = "keyword_list.txt"' in content, \
         "KEYWORD_LIST should point to keyword_list.txt file"
+
+
+def test_city_keywords_config():
+    """CITY-01: settings.py 包含 CITY_KEYWORDS 字典配置。"""
+    from weibo.settings import CITY_KEYWORDS
+    assert isinstance(CITY_KEYWORDS, dict), "CITY_KEYWORDS should be a dict"
+    assert 'shenzhen' in CITY_KEYWORDS, "CITY_KEYWORDS should have 'shenzhen' key"
+    assert 'guangzhou' in CITY_KEYWORDS, "CITY_KEYWORDS should have 'guangzhou' key"
+
+
+def test_city_keywords_files_exist():
+    """CITY-02: CITY_KEYWORDS 中引用的文件都存在。"""
+    from weibo.settings import CITY_KEYWORDS
+    for city, filepath in CITY_KEYWORDS.items():
+        if not os.path.isabs(filepath):
+            filepath = os.path.join(os.getcwd(), filepath)
+        assert os.path.isfile(filepath), \
+            f"CITY_KEYWORDS['{city}'] points to non-existent file: {filepath}"
