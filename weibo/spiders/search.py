@@ -20,17 +20,35 @@ class SearchSpider(scrapy.Spider):
     name = 'search'
     allowed_domains = ['weibo.com']
     settings = get_project_settings()
-    keyword_list = settings.get('KEYWORD_LIST')
-    if not isinstance(keyword_list, list):
-        if not os.path.isabs(keyword_list):
-            keyword_list = os.getcwd() + os.sep + keyword_list
-        if not os.path.isfile(keyword_list):
-            sys.exit('不存在%s文件' % keyword_list)
-        keyword_list = util.get_keyword_list(keyword_list)
+    city_keywords_config = settings.get('CITY_KEYWORDS', None)
+    keyword_city_map = {}
+
+    if city_keywords_config:
+        keyword_list = []
+        for city_name, filepath in city_keywords_config.items():
+            if not os.path.isabs(filepath):
+                filepath = os.getcwd() + os.sep + filepath
+            if not os.path.isfile(filepath):
+                sys.exit('不存在%s文件' % filepath)
+            city_kws = util.get_keyword_list(filepath)
+            for kw in city_kws:
+                keyword_city_map[kw] = city_name
+            keyword_list.extend(city_kws)
+    else:
+        keyword_list = settings.get('KEYWORD_LIST')
+        if not isinstance(keyword_list, list):
+            if not os.path.isabs(keyword_list):
+                keyword_list = os.getcwd() + os.sep + keyword_list
+            if not os.path.isfile(keyword_list):
+                sys.exit('不存在%s文件' % keyword_list)
+            keyword_list = util.get_keyword_list(keyword_list)
 
     for i, keyword in enumerate(keyword_list):
         if len(keyword) > 2 and keyword[0] == '#' and keyword[-1] == '#':
+            original = keyword
             keyword_list[i] = '%23' + keyword[1:-1] + '%23'
+            if original in keyword_city_map:
+                keyword_city_map[keyword_list[i]] = keyword_city_map[original]
     weibo_type = util.convert_weibo_type(settings.get('WEIBO_TYPE'))
     contain_type = util.convert_contain_type(settings.get('CONTAIN_TYPE'))
     regions = util.get_regions(settings.get('REGION'))
@@ -83,16 +101,16 @@ class SearchSpider(scrapy.Spider):
             os.unlink(tmp_path)
             raise
 
-    def _mark_shard_complete(self, keyword, date):
+    def _mark_shard_complete(self, city, keyword, date):
         """标记分片完成并立即持久化。"""
-        self._completed_shards.add((keyword, date))
+        self._completed_shards.add((city, keyword, date))
         self._save_checkpoint()
-        self.logger.info('分片完成: keyword=%s, date=%s (已完成 %d 个)',
-                         keyword, date, len(self._completed_shards))
+        self.logger.info('分片完成: city=%s, keyword=%s, date=%s (已完成 %d 个)',
+                         city, keyword, date, len(self._completed_shards))
 
-    def _is_shard_completed(self, keyword, date):
+    def _is_shard_completed(self, city, keyword, date):
         """检查分片是否已完成。"""
-        return (keyword, date) in self._completed_shards
+        return (city, keyword, date) in self._completed_shards
 
     def start_requests(self):
         # SAFE-04: 先验证 Cookie 有效性
@@ -142,6 +160,7 @@ class SearchSpider(scrapy.Spider):
         skipped_shards = 0
 
         for keyword in self.keyword_list:
+            city = self.keyword_city_map.get(keyword, '')
             if not self.settings.get('REGION') or '全部' in self.settings.get(
                     'REGION'):
                 current_date = start_date
@@ -149,10 +168,10 @@ class SearchSpider(scrapy.Spider):
                     date_str = current_date.strftime('%Y-%m-%d')
                     total_shards += 1
 
-                    if self._is_shard_completed(keyword, date_str):
+                    if self._is_shard_completed(city, keyword, date_str):
                         skipped_shards += 1
-                        self.logger.info('跳过已完成分片: keyword=%s, date=%s',
-                                         keyword, date_str)
+                        self.logger.info('跳过已完成分片: city=%s, keyword=%s, date=%s',
+                                         city, keyword, date_str)
                         current_date += timedelta(days=1)
                         continue
 
@@ -173,6 +192,7 @@ class SearchSpider(scrapy.Spider):
                             'base_url': base_url,
                             'keyword': keyword,
                             'date': date_str,
+                            'city': city,
                         })
 
                     current_date += timedelta(days=1)
@@ -183,11 +203,11 @@ class SearchSpider(scrapy.Spider):
                         date_str = current_date.strftime('%Y-%m-%d')
                         total_shards += 1
 
-                        if self._is_shard_completed(keyword, date_str):
+                        if self._is_shard_completed(city, keyword, date_str):
                             skipped_shards += 1
                             self.logger.info(
-                                '跳过已完成分片: keyword=%s, date=%s',
-                                keyword, date_str)
+                                '跳过已完成分片: city=%s, keyword=%s, date=%s',
+                                city, keyword, date_str)
                             current_date += timedelta(days=1)
                             continue
 
@@ -211,6 +231,7 @@ class SearchSpider(scrapy.Spider):
                                 'keyword': keyword,
                                 'date': date_str,
                                 'province': region,
+                                'city': city,
                             })
 
                         current_date += timedelta(days=1)
@@ -242,6 +263,7 @@ class SearchSpider(scrapy.Spider):
         base_url = response.meta.get('base_url')
         keyword = response.meta.get('keyword')
         province = response.meta.get('province')
+        city = response.meta.get('city', '')
         is_empty = response.xpath(
             '//div[@class="card card-no-result s-pt20b40"]')
         page_count = len(response.xpath('//ul[@class="s-scroll"]/li'))
@@ -258,7 +280,8 @@ class SearchSpider(scrapy.Spider):
                 next_url = self.base_url + next_url
                 yield scrapy.Request(url=next_url,
                                      callback=self.parse_page,
-                                     meta={'keyword': keyword})
+                                     meta={'keyword': keyword,
+                                           'city': city})
         else:
             start_date = datetime.strptime(self.start_date, '%Y-%m-%d')
             end_date = datetime.strptime(self.end_date, '%Y-%m-%d')
@@ -277,7 +300,8 @@ class SearchSpider(scrapy.Spider):
                                          'base_url': base_url,
                                          'keyword': keyword,
                                          'province': province,
-                                         'date': start_str[:-2]
+                                         'date': start_str[:-2],
+                                         'city': city,
                                      })
 
     def parse_by_day(self, response):
@@ -286,10 +310,11 @@ class SearchSpider(scrapy.Spider):
         keyword = response.meta.get('keyword')
         province = response.meta.get('province')
         date = response.meta.get('date')
+        city = response.meta.get('city', '')
 
         # 标记分片完成（在首次回调时即标记）
         if date and keyword:
-            self._mark_shard_complete(keyword, date)
+            self._mark_shard_complete(city, keyword, date)
 
         is_empty = response.xpath(
             '//div[@class="card card-no-result s-pt20b40"]')
@@ -307,7 +332,8 @@ class SearchSpider(scrapy.Spider):
                 next_url = self.base_url + next_url
                 yield scrapy.Request(url=next_url,
                                      callback=self.parse_page,
-                                     meta={'keyword': keyword})
+                                     meta={'keyword': keyword,
+                                           'city': city})
         else:
             start_date_str = date + '-0'
             start_date = datetime.strptime(start_date_str, '%Y-%m-%d-%H')
@@ -330,12 +356,14 @@ class SearchSpider(scrapy.Spider):
                                          'keyword': keyword,
                                          'province': province,
                                          'start_time': start_str,
-                                         'end_time': end_str
+                                         'end_time': end_str,
+                                         'city': city,
                                      })
 
     def parse_by_hour(self, response):
         """以小时为单位筛选"""
         keyword = response.meta.get('keyword')
+        city = response.meta.get('city', '')
         is_empty = response.xpath(
             '//div[@class="card card-no-result s-pt20b40"]')
         start_time = response.meta.get('start_time')
@@ -354,7 +382,8 @@ class SearchSpider(scrapy.Spider):
                 next_url = self.base_url + next_url
                 yield scrapy.Request(url=next_url,
                                      callback=self.parse_page,
-                                     meta={'keyword': keyword})
+                                     meta={'keyword': keyword,
+                                           'city': city})
         else:
             for region in self.regions.values():
                 url = ('https://s.weibo.com/weibo?q={}&region=custom:{}:1000'
@@ -370,12 +399,14 @@ class SearchSpider(scrapy.Spider):
                                          'keyword': keyword,
                                          'start_time': start_time,
                                          'end_time': end_time,
-                                         'province': region
+                                         'province': region,
+                                         'city': city,
                                      })
 
     def parse_by_hour_province(self, response):
         """以小时和直辖市/省为单位筛选"""
         keyword = response.meta.get('keyword')
+        city = response.meta.get('city', '')
         is_empty = response.xpath(
             '//div[@class="card card-no-result s-pt20b40"]')
         start_time = response.meta.get('start_time')
@@ -395,11 +426,12 @@ class SearchSpider(scrapy.Spider):
                 next_url = self.base_url + next_url
                 yield scrapy.Request(url=next_url,
                                      callback=self.parse_page,
-                                     meta={'keyword': keyword})
+                                     meta={'keyword': keyword,
+                                           'city': city})
         else:
-            for city in province['city'].values():
+            for region_city in province['city'].values():
                 url = ('https://s.weibo.com/weibo?q={}&region=custom:{}:{}'
-                       ).format(keyword, province['code'], city)
+                       ).format(keyword, province['code'], region_city)
                 url += self.weibo_type
                 url += self.contain_type
                 url += '&timescope=custom:{}:{}&page=1'.format(
@@ -412,12 +444,13 @@ class SearchSpider(scrapy.Spider):
                                          'start_time': start_time,
                                          'end_time': end_time,
                                          'province': province,
-                                         'city': city
+                                         'city': city,
                                      })
 
     def parse_page(self, response):
         """解析一页搜索结果的信息"""
         keyword = response.meta.get('keyword')
+        city = response.meta.get('city', '')
         is_empty = response.xpath(
             '//div[@class="card card-no-result s-pt20b40"]')
         if is_empty:
@@ -432,7 +465,8 @@ class SearchSpider(scrapy.Spider):
                 next_url = self.base_url + next_url
                 yield scrapy.Request(url=next_url,
                                      callback=self.parse_page,
-                                     meta={'keyword': keyword})
+                                     meta={'keyword': keyword,
+                                           'city': city})
 
     def get_article_url(self, selector):
         """获取微博头条文章url"""
@@ -496,6 +530,7 @@ class SearchSpider(scrapy.Spider):
     def parse_weibo(self, response):
         """解析网页中的微博信息"""
         keyword = response.meta.get('keyword')
+        city = response.meta.get('city', '')
         for sel in response.xpath("//div[@class='card-wrap']"):
             info = sel.xpath(
                 "div[@class='card']/div[@class='card-feed']/div[@class='content']/div[@class='info']"
@@ -666,8 +701,8 @@ class SearchSpider(scrapy.Spider):
                     retweet['pics'] = pics
                     retweet['video_url'] = video_url
                     retweet['retweet_id'] = ''
-                    yield {'weibo': retweet, 'keyword': keyword}
+                    yield {'weibo': retweet, 'keyword': keyword, 'city': city}
                     weibo['retweet_id'] = retweet['id']
                 weibo["ip"] = ""
                 self.logger.debug('%s', weibo)
-                yield {'weibo': weibo, 'keyword': keyword}
+                yield {'weibo': weibo, 'keyword': keyword, 'city': city}

@@ -25,28 +25,29 @@ def test_save_and_load(tmp_path):
 
     spider = _make_spider(checkpoint_file)
     spider._completed_shards = spider._load_checkpoint()
-    spider._mark_shard_complete('深圳地铁', '2025-11-01')
+    spider._mark_shard_complete('shenzhen', '深圳地铁', '2025-11-01')
 
     # New instance should load the saved checkpoint
     spider2 = _make_spider(checkpoint_file)
     spider2._completed_shards = spider2._load_checkpoint()
 
-    assert ('深圳地铁', '2025-11-01') in spider2._completed_shards
+    assert ('shenzhen', '深圳地铁', '2025-11-01') in spider2._completed_shards
 
 
 def test_skip_completed_shards(tmp_path):
     """RESUME-02: _is_shard_completed returns True for completed, False for incomplete."""
     checkpoint_file = str(tmp_path / 'checkpoint.json')
 
-    # Pre-write checkpoint with one completed shard
+    # Pre-write checkpoint with one completed shard (triplet)
     with open(checkpoint_file, 'w') as f:
-        json.dump([['test_kw', '2025-11-01']], f)
+        json.dump([['shenzhen', 'test_kw', '2025-11-01']], f)
 
     spider = _make_spider(checkpoint_file)
     spider._completed_shards = spider._load_checkpoint()
 
-    assert spider._is_shard_completed('test_kw', '2025-11-01') is True
-    assert spider._is_shard_completed('test_kw', '2025-11-02') is False
+    assert spider._is_shard_completed('shenzhen', 'test_kw', '2025-11-01') is True
+    assert spider._is_shard_completed('shenzhen', 'test_kw', '2025-11-02') is False
+    assert spider._is_shard_completed('guangzhou', 'test_kw', '2025-11-01') is False
 
 
 def test_immediate_persistence(tmp_path):
@@ -54,15 +55,15 @@ def test_immediate_persistence(tmp_path):
     checkpoint_file = str(tmp_path / 'checkpoint.json')
 
     spider = _make_spider(checkpoint_file)
-    spider._mark_shard_complete('test_kw', '2025-11-01')
+    spider._mark_shard_complete('shenzhen', 'test_kw', '2025-11-01')
 
     # File should exist immediately
     assert os.path.isfile(checkpoint_file)
 
-    # File should contain the shard
+    # File should contain the shard as triplet
     with open(checkpoint_file, 'r') as f:
         data = json.load(f)
-    assert ['test_kw', '2025-11-01'] in data
+    assert ['shenzhen', 'test_kw', '2025-11-01'] in data
 
 
 def test_atomic_write(tmp_path):
@@ -70,7 +71,10 @@ def test_atomic_write(tmp_path):
     checkpoint_file = str(tmp_path / 'checkpoint.json')
 
     spider = _make_spider(checkpoint_file)
-    spider._completed_shards = {('kw1', '2025-11-01'), ('kw2', '2025-11-02')}
+    spider._completed_shards = {
+        ('shenzhen', 'kw1', '2025-11-01'),
+        ('guangzhou', 'kw2', '2025-11-02'),
+    }
 
     spider._save_checkpoint()
 
