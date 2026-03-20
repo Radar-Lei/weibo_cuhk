@@ -10,8 +10,8 @@ Requirements for v1.2 结果分组输出。Each maps to roadmap phases.
 ### 结果分组输出
 
 - [x] **OUTPUT-01**: 为深圳和广州分别创建独立的关键词列表文件
-- [ ] **OUTPUT-02**: 爬取结果按城市分目录存放（如 `results/shenzhen/`, `results/guangzhou/`）
-- [ ] **OUTPUT-03**: 每个城市目录内按月份分文件（如 `results/shenzhen/2025-11.csv`）
+- [x] **OUTPUT-02**: 爬取结果按城市分目录存放（如 `results/shenzhen/`, `results/guangzhou/`）
+- [x] **OUTPUT-03**: 每个城市目录内按月份分文件（如 `results/shenzhen/2025-11.csv`）
 
 ## Future Requirements
 
@@ -37,8 +37,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | Requirement | Phase | Status |
 |-------------|-------|--------|
 | OUTPUT-01 | Phase 4 | Complete |
-| OUTPUT-02 | Phase 4 | Pending |
-| OUTPUT-03 | Phase 4 | Pending |
+| OUTPUT-02 | Phase 4 | Complete |
+| OUTPUT-03 | Phase 4 | Complete |
 
 **Coverage:**
 - v1.2 requirements: 3 total
