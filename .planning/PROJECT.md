@@ -18,6 +18,13 @@
 
 ## Current State
 
+**v1.2 已交付** (2026-03-20)
+- Phase 4 complete: 城市分组输出
+- 深圳/广州独立关键词文件 (375 + 325 = 700 关键词)
+- CsvPipeline 按城市+月份路由: `results/{city}/{YYYY-MM}.csv`
+- 三元组 checkpoint (city, keyword, date)
+- 41 个测试通过
+
 **v1.0 已交付** (2026-03-20)
 - 2,363 LOC Python，29 个测试通过
 - 700 个地铁关键词（深圳16条线路+350站，广州19条线路+317站）
@@ -33,11 +40,12 @@
 - ✓ Cookie 从 settings.py 迁移到 .env 文件，并确保 .env 在 .gitignore 中 — v1.0
 - ✓ 保守防封策略：15-20秒延迟 + 随机抖动 + 请求头轮换 — v1.0
 - ✓ 断点续爬：已完成的关键词+日期分片自动跳过 — v1.0
+- ✓ 按城市（深圳/广州）分目录输出爬取结果 — v1.2 Phase 4
+- ✓ 每个城市内按月份分文件（results/shenzhen/2025-11.csv） — v1.2 Phase 4
 
 ### Active
 
-- [ ] 按城市（深圳/广州）分目录输出爬取结果
-- [ ] 每个城市内按月份分文件（如 results/shenzhen/2025-11.csv）
+(No active requirements — v1.2 complete)
 
 ### Backlog
 
@@ -74,6 +82,8 @@
 | 断点续爬用 JSON 文件而非 Scrapy JOBDIR | JOBDIR 基于 request fingerprint，无法按语义分片跳过 | ✓ v1.0 — checkpoint.json |
 | 移除 get_ip() 同步调用 | 减少请求量和封禁风险 | ✓ v1.0 — IP 字段留空 |
 | Cookie 验证在 start_requests 中执行 | 避免静默空跑，快速发现失效 Cookie | ✓ v1.0 |
+| 按城市拆分关键词文件 + CITY_KEYWORDS 配置 | 城市归属明确，关键词维护独立 | ✓ v1.2 — keywords_shenzhen.txt / keywords_guangzhou.txt |
+| CsvPipeline 按 city+month 路由 | 方便按城市、按时间段分析数据 | ✓ v1.2 — results/{city}/{YYYY-MM}.csv |
 
 ---
-*Last updated: 2026-03-20 after v1.2 milestone start*
+*Last updated: 2026-03-20 after v1.2 Phase 4 complete*
