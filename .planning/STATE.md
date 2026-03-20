@@ -6,7 +6,7 @@ status: active
 stopped_at: ""
 last_updated: "2026-03-20T12:00:00.000Z"
 progress:
-  total_phases: 0
+  total_phases: 1
   completed_phases: 0
   total_plans: 0
   completed_plans: 0
@@ -19,41 +19,33 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-20)
 
 **Core value:** 安全、完整地采集深圳和广州地铁相关微博数据，不触发微博账号封禁
-**Current focus:** Milestone v1.2 — 结果分组输出
+**Current focus:** Milestone v1.2 — Phase 4: 城市分组输出
 
 ## Current Position
 
-Phase: Not started (defining requirements)
-Plan: —
-Status: Defining requirements
-Last activity: 2026-03-20 — Milestone v1.2 started
+Phase: 4 of 4 (城市分组输出)
+Plan: 0 of ? in current phase
+Status: Ready to plan
+Last activity: 2026-03-20 — Roadmap created for v1.2
+
+Progress: [░░░░░░░░░░] 0%
 
 ## Performance Metrics
 
 **Velocity:**
+- Total plans completed: 6 (from v1.0)
+- Average duration: 3.5 min
+- Total execution time: ~0.35 hours
 
-- Total plans completed: 0
-- Average duration: -
-- Total execution time: 0 hours
-
-**By Phase:**
+**By Phase (v1.0):**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| - | - | - | - |
-
-**Recent Trend:**
-
-- Last 5 plans: -
-- Trend: -
+| Phase 01 | 2 | 9min | 4.5min |
+| Phase 02 | 2 | 7min | 3.5min |
+| Phase 03 | 2 | 5min | 2.5min |
 
 *Updated after each plan completion*
-| Phase 01 P01 | 3min | 2 tasks | 5 files |
-| Phase 01 P02 | 6min | 2 tasks | 2 files |
-| Phase 02 P01 | 3min | 1 tasks | 3 files |
-| Phase 02 P02 | 4min | 1 tasks | 3 files |
-| Phase 03 P01 | 4min | 2 tasks | 4 files |
-| Phase 03 P02 | 1min | 2 tasks | 0 files |
 
 ## Accumulated Context
 
@@ -62,16 +54,7 @@ Last activity: 2026-03-20 — Milestone v1.2 started
 Decisions are logged in PROJECT.md Key Decisions table.
 Recent decisions affecting current work:
 
-- [Roadmap]: 将 RUN-02 合并到 Phase 3 而非单独 Phase 4，因为 coarse 粒度下端到端验证是断点续爬的自然延伸
-- [Research]: scrapy-impersonate 在 Python 3.14 下兼容性待验证，Phase 2 规划时需确认
-- [Phase 01]: Cookie 通过 python-dotenv 加载，KEYWORD_LIST 改为文件路径引用
-- [Phase 01]: Cross-city duplicate stations deduplicated globally to avoid identical keyword strings
-- [Phase 02]: Use fake-useragent directly instead of scrapy-fake-useragent wrapper for flexibility
-- [Phase 02]: Backoff via spider.download_delay modification (non-blocking) instead of time.sleep
-- [Phase 02]: Cookie validation uses passport.weibo.com redirect detection + page structure check
-- [Phase 03]: Mark shard complete on parse_by_day first callback (pragmatic tradeoff per RESEARCH.md)
-- [Phase 03]: Refactor _generate_search_requests to day-level iteration for per-day checkpoint granularity
-- [Phase 03]: E2E verification via human checkpoint with real Cookie and network
+- [Roadmap v1.2]: 3 个 OUTPUT 需求自然聚合为单一 Phase 4，因为它们构成一个紧密的依赖链（拆分关键词 → 城市分目录 → 月份分文件）
 
 ### Pending Todos
 
@@ -79,11 +62,10 @@ None yet.
 
 ### Blockers/Concerns
 
-- [Research] scrapy-impersonate Python 3.14 兼容性未验证，可能影响 Phase 2 UA 轮换方案
-- [Research] 微博地域参数已失效，热门关键词可能存在数据截断
+None.
 
 ## Session Continuity
 
-Last session: 2026-03-20T01:29:14.358Z
-Stopped at: Completed 03-02-PLAN.md
+Last session: 2026-03-20
+Stopped at: Roadmap created for v1.2
 Resume file: None

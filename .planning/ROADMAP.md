@@ -3,6 +3,7 @@
 ## Milestones
 
 - ✅ **v1.0 MVP** — Phases 1-3 (shipped 2026-03-20) → [Archive](milestones/v1.0-ROADMAP.md)
+- 🚧 **v1.2 结果分组输出** — Phase 4 (in progress)
 
 ## Phases
 
@@ -15,10 +16,33 @@
 
 </details>
 
+- [ ] **Phase 4: 城市分组输出** - 按城市拆分关键词并将爬取结果按城市/月份分目录输出
+
+## Phase Details
+
+### Phase 4: 城市分组输出
+**Goal**: 用户运行爬虫后，结果自动按城市和月份组织到独立目录和文件中
+**Depends on**: Phase 3 (v1.0 已完成)
+**Requirements**: OUTPUT-01, OUTPUT-02, OUTPUT-03
+**Success Criteria** (what must be TRUE):
+  1. 深圳和广州各有独立的关键词列表文件，爬虫能分别加载使用
+  2. 爬取结果自动存入城市子目录（`results/shenzhen/`、`results/guangzhou/`），不再混在一起
+  3. 每个城市目录内按月份生成独立 CSV 文件（如 `results/shenzhen/2025-11.csv`）
+  4. 已有的断点续爬和防封机制不受影响，正常工作
+**Plans**: TBD
+
+Plans:
+- [ ] 04-01: TBD
+- [ ] 04-02: TBD
+
 ## Progress
+
+**Execution Order:**
+Phase 4
 
 | Phase | Milestone | Plans Complete | Status | Completed |
 |-------|-----------|----------------|--------|-----------|
 | 1. 基础修复与关键词准备 | v1.0 | 2/2 | Complete | 2026-03-20 |
 | 2. 防封体系建设 | v1.0 | 2/2 | Complete | 2026-03-20 |
 | 3. 断点续爬与端到端验证 | v1.0 | 2/2 | Complete | 2026-03-20 |
+| 4. 城市分组输出 | v1.2 | 0/? | Not started | - |
