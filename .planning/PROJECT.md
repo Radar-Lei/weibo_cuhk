@@ -8,6 +8,14 @@
 
 安全、完整地采集深圳和广州地铁相关微博数据，不触发微博账号封禁。
 
+## Current Milestone: v1.2 结果分组输出
+
+**Goal:** 按城市和月份分目录组织爬取结果，方便后续按城市、按时间段分析数据。
+
+**Target features:**
+- 按城市（深圳/广州）分目录输出 CSV
+- 每个城市内按月份分文件（如 results/shenzhen/2025-11.csv）
+
 ## Current State
 
 **v1.0 已交付** (2026-03-20)
@@ -28,7 +36,11 @@
 
 ### Active
 
-- [ ] 按城市分结果：深圳和广州的数据分开输出合并结果（用户新需求）
+- [ ] 按城市（深圳/广州）分目录输出爬取结果
+- [ ] 每个城市内按月份分文件（如 results/shenzhen/2025-11.csv）
+
+### Backlog
+
 - [ ] 爬虫运行后自动监控，遇到问题自动修复
 
 ### Out of Scope
@@ -64,4 +76,4 @@
 | Cookie 验证在 start_requests 中执行 | 避免静默空跑，快速发现失效 Cookie | ✓ v1.0 |
 
 ---
-*Last updated: 2026-03-20 after v1.0 milestone*
+*Last updated: 2026-03-20 after v1.2 milestone start*
