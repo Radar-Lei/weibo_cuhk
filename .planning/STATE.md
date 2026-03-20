@@ -65,8 +65,13 @@ None yet.
 
 None.
 
+### Quick Tasks Completed
+
+| # | Description | Date | Commit | Directory |
+|---|-------------|------|--------|-----------|
+| 260320-ihn | 写一个readme.md 简洁一些，只写用户应该怎么安装环境和运行就可以了 | 2026-03-20 | d28e72e | [260320-ihn-readme-md](./quick/260320-ihn-readme-md/) |
+
 ## Session Continuity
 
-Last session: 2026-03-20T05:21:48.925Z
-Stopped at: Completed quick task 260320-ihn (README.md)
+Last activity: 2026-03-20 - Completed quick task 260320-ihn: 写一个readme.md
 Resume file: None
