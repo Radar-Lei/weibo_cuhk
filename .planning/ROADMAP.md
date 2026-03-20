@@ -14,7 +14,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 - [ ] **Phase 1: 基础修复与关键词准备** - 修复语法错误、安全管理 Cookie、准备完整关键词列表，使爬虫具备启动条件
 - [ ] **Phase 2: 防封体系建设** - 建立 UA 轮换、随机延迟、封禁检测等防封机制，使爬虫可安全大规模运行
-- [ ] **Phase 3: 断点续爬与端到端验证** - 实现进度记录与恢复机制，完成端到端试爬验证
+- [x] **Phase 3: 断点续爬与端到端验证** - 实现进度记录与恢复机制，完成端到端试爬验证 (completed 2026-03-20)
 
 ## Phase Details
 
@@ -73,4 +73,4 @@ Phases execute in numeric order: 1 → 2 → 3
 |-------|----------------|--------|-----------|
 | 1. 基础修复与关键词准备 | 0/2 | Planning complete | - |
 | 2. 防封体系建设 | 0/2 | Planning complete | - |
-| 3. 断点续爬与端到端验证 | 0/2 | Planning complete | - |
+| 3. 断点续爬与端到端验证 | 2/2 | Complete   | 2026-03-20 |

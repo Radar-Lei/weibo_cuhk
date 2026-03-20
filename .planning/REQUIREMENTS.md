@@ -38,7 +38,7 @@
 ### 运行监控 (RUN)
 
 - [x] **RUN-01**: 日志级别从 ERROR 提升到 INFO，记录关键运行信息
-- [ ] **RUN-02**: 爬虫可通过 `scrapy crawl search` 正常启动并输出 CSV 数据
+- [x] **RUN-02**: 爬虫可通过 `scrapy crawl search` 正常启动并输出 CSV 数据
 
 ## v2 Requirements
 
@@ -87,7 +87,7 @@
 | RESUME-02 | Phase 3 | Complete |
 | RESUME-03 | Phase 3 | Complete |
 | RUN-01 | Phase 3 | Complete |
-| RUN-02 | Phase 3 | Pending |
+| RUN-02 | Phase 3 | Complete |
 
 **Coverage:**
 - v1 requirements: 20 total
