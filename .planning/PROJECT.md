@@ -2,24 +2,34 @@
 
 ## What This Is
 
-基于 Scrapy 框架的微博搜索爬虫项目，用于采集深圳和广州地铁相关的微博数据。覆盖所有地铁线路名称、站点名称作为搜索关键词，综合收集地铁相关舆论数据供后续分析使用。
+基于 Scrapy 框架的微博搜索爬虫，用于采集深圳和广州地铁相关的微博数据。覆盖所有地铁线路名称、站点名称（700+ 关键词）作为搜索关键词，具备防封禁能力和断点续爬功能。
 
 ## Core Value
 
 安全、完整地采集深圳和广州地铁相关微博数据，不触发微博账号封禁。
 
+## Current State
+
+**v1.0 已交付** (2026-03-20)
+- 2,363 LOC Python，29 个测试通过
+- 700 个地铁关键词（深圳16条线路+350站，广州19条线路+317站）
+- 防封体系：15s 延迟随机化 + UA 轮换 + 封禁检测指数退避
+- 断点续爬：基于 checkpoint.json 的分片级进度恢复
+- 端到端试爬验证通过
+
 ## Requirements
 
 ### Validated
 
-- [x] 准备完整的关键词列表（深圳+广州所有地铁线路名称、站点名称） — Validated in Phase 1: 基础修复与关键词准备
-- [x] Cookie 从 settings.py 迁移到 .env 文件，并确保 .env 在 .gitignore 中 — Validated in Phase 1: 基础修复与关键词准备
+- ✓ 准备完整的关键词列表（深圳+广州所有地铁线路名称、站点名称） — v1.0
+- ✓ Cookie 从 settings.py 迁移到 .env 文件，并确保 .env 在 .gitignore 中 — v1.0
+- ✓ 保守防封策略：15-20秒延迟 + 随机抖动 + 请求头轮换 — v1.0
+- ✓ 断点续爬：已完成的关键词+日期分片自动跳过 — v1.0
 
 ### Active
-- [x] 保守防封策略：15-20秒延迟 + 随机抖动 + 请求头轮换 — Validated in Phase 2: 防封体系建设
-- [x] 断点续爬：已完成的关键词+日期分片自动跳过 — Validated in Phase 3: 断点续爬与端到端验证
+
+- [ ] 按城市分结果：深圳和广州的数据分开输出合并结果（用户新需求）
 - [ ] 爬虫运行后自动监控，遇到问题自动修复
-- [ ] 数据输出为 CSV 格式，按关键词分目录存储
 
 ### Out of Scope
 
@@ -30,11 +40,11 @@
 
 ## Context
 
-- 项目基于 dataabc/weibo-search 开源项目，已有完整的搜索爬虫架构
+- 项目基于 dataabc/weibo-search 开源项目
 - 搜索日期范围：2025-11-01 ~ 2026-01-31
-- 已有微博 Cookie（需迁移到 .env）
-- ~~settings.py 第24行有语法错误（中文逗号），需修复~~ — Fixed in Phase 1
+- Cookie 通过 .env 文件管理，启动时自动验证有效性
 - 爬虫支持递归细化搜索策略（按天→按小时→按地区→按城市）
+- 技术栈：Scrapy 2.12+, python-dotenv, fake-useragent, pytest
 
 ## Constraints
 
@@ -47,9 +57,11 @@
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
-| 使用外部关键词文件而非内嵌列表 | 关键词数量多（数百个站点），便于维护 | ✓ Phase 1 |
-| 保守爬取策略 (15-20s + 抖动) | 用户明确要求账号安全优先 | ✓ Phase 2 |
-| 断点续爬机制 | 关键词多、日期范围大，需支持中断恢复 | ✓ Phase 3 |
+| 使用外部关键词文件而非内嵌列表 | 关键词数量多（700+站点），便于维护 | ✓ v1.0 — keyword_list.txt |
+| 保守爬取策略 (15s + 0.5x-1.5x 抖动) | 用户明确要求账号安全优先 | ✓ v1.0 — DOWNLOAD_DELAY=15 |
+| 断点续爬用 JSON 文件而非 Scrapy JOBDIR | JOBDIR 基于 request fingerprint，无法按语义分片跳过 | ✓ v1.0 — checkpoint.json |
+| 移除 get_ip() 同步调用 | 减少请求量和封禁风险 | ✓ v1.0 — IP 字段留空 |
+| Cookie 验证在 start_requests 中执行 | 避免静默空跑，快速发现失效 Cookie | ✓ v1.0 |
 
 ---
-*Last updated: 2026-03-20 after Phase 3 completion (all v1 phases complete)*
+*Last updated: 2026-03-20 after v1.0 milestone*
