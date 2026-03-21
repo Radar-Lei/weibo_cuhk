@@ -1,0 +1,322 @@
+港鐵觀塘綫
+港铁观塘线
+MTR Kwun Tong Line
+港鐵荃灣綫
+港铁荃湾线
+MTR Tsuen Wan Line
+港鐵港島綫
+港铁港岛线
+MTR Island Line
+港鐵南港島綫
+港铁南港岛线
+MTR South Island Line
+港鐵將軍澳綫
+港铁将军澳线
+MTR Tseung Kwan O Line
+港鐵東涌綫
+港铁东涌线
+MTR Tung Chung Line
+港鐵迪士尼綫
+港铁迪士尼线
+MTR Disneyland Resort Line
+港鐵機場快綫
+港铁机场快线
+Airport Express
+港鐵東鐵綫
+港铁东铁线
+MTR East Rail Line
+港鐵屯馬綫
+港铁屯马线
+MTR Tuen Ma Line
+
+黃埔 地鐵
+黄埔 地铁
+Whampoa MTR
+何文田 地鐵
+何文田 地铁
+Ho Man Tin MTR
+油麻地 地鐵
+油麻地 地铁
+Yau Ma Tei MTR
+旺角 地鐵
+旺角 地铁
+Mong Kok MTR
+太子 地鐵
+太子 地铁
+Prince Edward MTR
+石硤尾 地鐵
+石硖尾 地铁
+Shek Kip Mei MTR
+九龍塘 地鐵
+九龙塘 地铁
+Kowloon Tong MTR
+樂富 地鐵
+乐富 地铁
+Lok Fu MTR
+黃大仙 地鐵
+黄大仙 地铁
+Wong Tai Sin MTR
+鑽石山 地鐵
+钻石山 地铁
+Diamond Hill MTR
+彩虹 地鐵
+彩虹 地铁
+Choi Hung MTR
+九龍灣 地鐵
+九龙湾 地铁
+Kowloon Bay MTR
+牛頭角 地鐵
+牛头角 地铁
+Ngau Tau Kok MTR
+觀塘 地鐵
+观塘 地铁
+Kwun Tong MTR
+藍田 地鐵
+蓝田 地铁
+Lam Tin MTR
+中環 地鐵
+中环 地铁
+Central MTR
+金鐘 地鐵
+金钟 地铁
+Admiralty MTR
+尖沙咀 地鐵
+尖沙咀 地铁
+Tsim Sha Tsui MTR
+佐敦 地鐵
+佐敦 地铁
+Jordan MTR
+深水埗 地鐵
+深水埗 地铁
+Sham Shui Po MTR
+長沙灣 地鐵
+长沙湾 地铁
+Cheung Sha Wan MTR
+荔枝角 地鐵
+荔枝角 地铁
+Lai Chi Kok MTR
+美孚 地鐵
+美孚 地铁
+Mei Foo MTR
+荔景 地鐵
+荔景 地铁
+Lai King MTR
+葵芳 地鐵
+葵芳 地铁
+Kwai Fong MTR
+葵興 地鐵
+葵兴 地铁
+Kwai Hing MTR
+大窩口 地鐵
+大窝口 地铁
+Tai Wo Hau MTR
+荃灣 地鐵
+荃湾 地铁
+Tsuen Wan MTR
+堅尼地城 地鐵
+坚尼地城 地铁
+Kennedy Town MTR
+香港大學 地鐵
+香港大学 地铁
+HKU MTR
+西營盤 地鐵
+西营盘 地铁
+Sai Ying Pun MTR
+上環 地鐵
+上环 地铁
+Sheung Wan MTR
+灣仔 地鐵
+湾仔 地铁
+Wan Chai MTR
+銅鑼灣 地鐵
+铜锣湾 地铁
+Causeway Bay MTR
+天后 地鐵
+天后 地铁
+Tin Hau MTR
+炮台山 地鐵
+炮台山 地铁
+Fortress Hill MTR
+北角 地鐵
+北角 地铁
+North Point MTR
+鰂魚涌 地鐵
+鲗鱼涌 地铁
+Quarry Bay MTR
+太古 地鐵
+太古 地铁
+Tai Koo MTR
+西灣河 地鐵
+西湾河 地铁
+Sai Wan Ho MTR
+筲箕灣 地鐵
+筲箕湾 地铁
+Shau Kei Wan MTR
+杏花邨 地鐵
+杏花邨 地铁
+Heng Fa Chuen MTR
+柴灣 地鐵
+柴湾 地铁
+Chai Wan MTR
+海洋公園 地鐵
+海洋公园 地铁
+Ocean Park MTR
+黃竹坑 地鐵
+黄竹坑 地铁
+Wong Chuk Hang MTR
+利東 地鐵
+利东 地铁
+Lei Tung MTR
+海怡半島 地鐵
+海怡半岛 地铁
+South Horizons MTR
+油塘 地鐵
+油塘 地铁
+Yau Tong MTR
+調景嶺 地鐵
+调景岭 地铁
+Tiu Keng Leng MTR
+將軍澳 地鐵
+将军澳 地铁
+Tseung Kwan O MTR
+坑口 地鐵
+坑口 地铁
+Hang Hau MTR
+寶琳 地鐵
+宝琳 地铁
+Po Lam MTR
+康城 地鐵
+康城 地铁
+LOHAS Park MTR
+香港 地鐵
+香港 地铁
+Hong Kong MTR
+九龍 地鐵
+九龙 地铁
+Kowloon MTR
+奧運 地鐵
+奥运 地铁
+Olympic MTR
+南昌 地鐵
+南昌 地铁
+Nam Cheong MTR
+青衣 地鐵
+青衣 地铁
+Tsing Yi MTR
+欣澳 地鐵
+欣澳 地铁
+Sunny Bay MTR
+東涌 地鐵
+东涌 地铁
+Tung Chung MTR
+迪士尼 地鐵
+迪士尼 地铁
+Disneyland Resort MTR
+博覽館 地鐵
+博览馆 地铁
+AsiaWorld-Expo MTR
+機場 地鐵
+机场 地铁
+Airport MTR
+會展 地鐵
+会展 地铁
+Exhibition Centre MTR
+紅磡 地鐵
+红磡 地铁
+Hung Hom MTR
+旺角東 地鐵
+旺角东 地铁
+Mong Kok East MTR
+大圍 地鐵
+大围 地铁
+Tai Wai MTR
+沙田 地鐵
+沙田 地铁
+Sha Tin MTR
+火炭 地鐵
+火炭 地铁
+Fo Tan MTR
+大學 地鐵
+大学 地铁
+University MTR
+大埔墟 地鐵
+大埔墟 地铁
+Tai Po Market MTR
+太和 地鐵
+太和 地铁
+Tai Wo MTR
+粉嶺 地鐵
+粉岭 地铁
+Fanling MTR
+上水 地鐵
+上水 地铁
+Sheung Shui MTR
+羅湖 地鐵
+罗湖 地铁
+Lo Wu MTR
+落馬洲 地鐵
+落马洲 地铁
+Lok Ma Chau MTR
+屯門 地鐵
+屯门 地铁
+Tuen Mun MTR
+兆康 地鐵
+兆康 地铁
+Siu Hong MTR
+天水圍 地鐵
+天水围 地铁
+Tin Shui Wai MTR
+朗屏 地鐵
+朗屏 地铁
+Long Ping MTR
+元朗 地鐵
+元朗 地铁
+Yuen Long MTR
+錦上路 地鐵
+锦上路 地铁
+Kam Sheung Road MTR
+荃灣西 地鐵
+荃湾西 地铁
+Tsuen Wan West MTR
+柯士甸 地鐵
+柯士甸 地铁
+Austin MTR
+尖東 地鐵
+尖东 地铁
+East Tsim Sha Tsui MTR
+土瓜灣 地鐵
+土瓜湾 地铁
+To Kwa Wan MTR
+宋皇臺 地鐵
+宋皇台 地铁
+Sung Wong Toi MTR
+啟德 地鐵
+启德 地铁
+Kai Tak MTR
+顯徑 地鐵
+显径 地铁
+Hin Keng MTR
+車公廟 地鐵
+车公庙 地铁
+Che Kung Temple MTR
+沙田圍 地鐵
+沙田围 地铁
+Sha Tin Wai MTR
+第一城 地鐵
+第一城 地铁
+City One MTR
+石門 地鐵
+石门 地铁
+Shek Mun MTR
+大水坑 地鐵
+大水坑 地铁
+Tai Shui Hang MTR
+恆安 地鐵
+恒安 地铁
+Heng On MTR
+馬鞍山 地鐵
+马鞍山 地铁
+Ma On Shan MTR
+烏溪沙 地鐵
+乌溪沙 地铁
+Wu Kai Sha MTR

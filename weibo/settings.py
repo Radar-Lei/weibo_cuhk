@@ -42,6 +42,7 @@ KEYWORD_LIST = 'keyword_list.txt'
 CITY_KEYWORDS = {
     'shenzhen': 'keywords_shenzhen.txt',
     'guangzhou': 'keywords_guangzhou.txt',
+    'hongkong': 'keywords_hongkong.txt',
 }
 WEIBO_TYPE = 0
 CONTAIN_TYPE = 0
