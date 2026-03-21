@@ -180,7 +180,6 @@ Tiu Keng Leng MTR
 将军澳 地铁
 Tseung Kwan O MTR
 坑口 地鐵
-坑口 地铁
 Hang Hau MTR
 寶琳 地鐵
 宝琳 地铁
@@ -207,7 +206,6 @@ Tsing Yi MTR
 欣澳 地铁
 Sunny Bay MTR
 東涌 地鐵
-东涌 地铁
 Tung Chung MTR
 迪士尼 地鐵
 迪士尼 地铁
@@ -216,7 +214,6 @@ Disneyland Resort MTR
 博览馆 地铁
 AsiaWorld-Expo MTR
 機場 地鐵
-机场 地铁
 Airport MTR
 會展 地鐵
 会展 地铁
@@ -231,7 +228,6 @@ Mong Kok East MTR
 大围 地铁
 Tai Wai MTR
 沙田 地鐵
-沙田 地铁
 Sha Tin MTR
 火炭 地鐵
 火炭 地铁
@@ -243,7 +239,6 @@ University MTR
 大埔墟 地铁
 Tai Po Market MTR
 太和 地鐵
-太和 地铁
 Tai Wo MTR
 粉嶺 地鐵
 粉岭 地铁
@@ -252,7 +247,6 @@ Fanling MTR
 上水 地铁
 Sheung Shui MTR
 羅湖 地鐵
-罗湖 地铁
 Lo Wu MTR
 落馬洲 地鐵
 落马洲 地铁
@@ -297,7 +291,6 @@ Kai Tak MTR
 显径 地铁
 Hin Keng MTR
 車公廟 地鐵
-车公庙 地铁
 Che Kung Temple MTR
 沙田圍 地鐵
 沙田围 地铁
@@ -315,7 +308,6 @@ Tai Shui Hang MTR
 恒安 地铁
 Heng On MTR
 馬鞍山 地鐵
-马鞍山 地铁
 Ma On Shan MTR
 烏溪沙 地鐵
 乌溪沙 地铁
