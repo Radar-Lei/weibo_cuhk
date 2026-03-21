@@ -10,10 +10,11 @@ def _load_city_keywords(city_file):
 
 
 def _load_keywords():
-    """加载全部关键词（从两个城市文件合并），返回关键词列表。"""
+    """加载全部关键词（从三个城市文件合并），返回关键词列表。"""
     shenzhen = _load_city_keywords('keywords_shenzhen.txt')
     guangzhou = _load_city_keywords('keywords_guangzhou.txt')
-    return shenzhen + guangzhou
+    hongkong = _load_city_keywords('keywords_hongkong.txt')
+    return shenzhen + guangzhou + hongkong
 
 
 def test_shenzhen_file_exists():
@@ -28,6 +29,12 @@ def test_guangzhou_file_exists():
     assert os.path.exists(path), "keywords_guangzhou.txt should exist in project root"
 
 
+def test_hongkong_file_exists():
+    """keywords_hongkong.txt 文件存在。"""
+    path = os.path.join(os.path.dirname(__file__), '..', 'keywords_hongkong.txt')
+    assert os.path.exists(path), "keywords_hongkong.txt should exist in project root"
+
+
 def test_city_files_exist():
     """keyword_list.txt 原始文件仍然存在（向后兼容）。"""
     path = os.path.join(os.path.dirname(__file__), '..', 'keyword_list.txt')
@@ -35,11 +42,16 @@ def test_city_files_exist():
 
 
 def test_city_keywords_no_overlap():
-    """两个城市关键词文件无重叠关键词。"""
+    """三个城市关键词文件两两无重叠关键词。"""
     shenzhen = set(_load_city_keywords('keywords_shenzhen.txt'))
     guangzhou = set(_load_city_keywords('keywords_guangzhou.txt'))
-    overlap = shenzhen & guangzhou
-    assert len(overlap) == 0, f"Found overlap between city files: {overlap}"
+    hongkong = set(_load_city_keywords('keywords_hongkong.txt'))
+    sz_gz = shenzhen & guangzhou
+    assert len(sz_gz) == 0, f"Found overlap between shenzhen and guangzhou: {sz_gz}"
+    sz_hk = shenzhen & hongkong
+    assert len(sz_hk) == 0, f"Found overlap between shenzhen and hongkong: {sz_hk}"
+    gz_hk = guangzhou & hongkong
+    assert len(gz_hk) == 0, f"Found overlap between guangzhou and hongkong: {gz_hk}"
 
 
 def test_city_keywords_combined_count():
@@ -143,8 +155,47 @@ def test_guangzhou_stations():
         f"Expected >= 600 total keywords, got {len(gz_keywords)}"
 
 
+def test_hongkong_lines():
+    """HK-01: 包含港铁10条线路的繁体、简体、英文名。"""
+    keywords = set(_load_keywords())
+    expected_lines = [
+        '港鐵觀塘綫', '港铁观塘线', 'MTR Kwun Tong Line',
+        '港鐵荃灣綫', '港铁荃湾线', 'MTR Tsuen Wan Line',
+        '港鐵港島綫', '港铁港岛线', 'MTR Island Line',
+        '港鐵南港島綫', '港铁南港岛线', 'MTR South Island Line',
+        '港鐵將軍澳綫', '港铁将军澳线', 'MTR Tseung Kwan O Line',
+        '港鐵東涌綫', '港铁东涌线', 'MTR Tung Chung Line',
+        '港鐵迪士尼綫', '港铁迪士尼线', 'MTR Disneyland Resort Line',
+        '港鐵機場快綫', '港铁机场快线', 'Airport Express',
+        '港鐵東鐵綫', '港铁东铁线', 'MTR East Rail Line',
+        '港鐵屯馬綫', '港铁屯马线', 'MTR Tuen Ma Line',
+    ]
+    for line in expected_lines:
+        assert line in keywords, f"Missing Hong Kong line: {line}"
+    # 共 30 个线路关键词
+    hk_line_kws = [k for k in keywords
+                    if k.startswith('港鐵') or k.startswith('港铁')
+                    or k.startswith('MTR ') or k == 'Airport Express']
+    assert len(hk_line_kws) == 30, \
+        f"Expected 30 HK line keywords, got {len(hk_line_kws)}"
+
+
+def test_hongkong_stations():
+    """HK-02: 包含港铁站点三语版本（抽样检查关键站点）。"""
+    keywords = set(_load_keywords())
+    sample_stations = [
+        '旺角 地鐵', '旺角 地铁', 'Mong Kok MTR',
+        '中環 地鐵', '中环 地铁', 'Central MTR',
+        '金鐘 地鐵', '金钟 地铁', 'Admiralty MTR',
+        '尖沙咀 地鐵', '尖沙咀 地铁', 'Tsim Sha Tsui MTR',
+        '銅鑼灣 地鐵', '铜锣湾 地铁', 'Causeway Bay MTR',
+    ]
+    for station in sample_stations:
+        assert station in keywords, f"Missing Hong Kong station: {station}"
+
+
 def test_keyword_format():
-    """KW-05: 关键词格式正确——线路名为'X地铁Y号线'，站点名为'站名 地铁'。"""
+    """KW-05: 关键词格式正确——线路名和站点名符合预期格式。"""
     keywords = _load_keywords()
     for kw in keywords:
         assert kw.strip() == kw, f"Keyword has leading/trailing whitespace: '{kw}'"
@@ -154,5 +205,11 @@ def test_keyword_format():
         is_line_alias = kw.startswith('深圳地铁') or kw.startswith('广州地铁')
         is_special_line = kw in ('广佛线',)
         is_station = kw.endswith(' 地铁')
-        assert is_line or is_line_alias or is_special_line or is_station, \
+        # 香港关键词
+        is_hk_line = kw.startswith('港鐵') or kw.startswith('港铁')
+        is_hk_en_line = kw.startswith('MTR ') or kw == 'Airport Express'
+        is_hk_station_tc = kw.endswith(' 地鐵')
+        is_hk_station_en = kw.endswith(' MTR')
+        assert is_line or is_line_alias or is_special_line or is_station or \
+            is_hk_line or is_hk_en_line or is_hk_station_tc or is_hk_station_en, \
             f"Keyword doesn't match expected format: '{kw}'"
