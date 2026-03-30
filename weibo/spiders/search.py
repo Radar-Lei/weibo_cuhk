@@ -701,7 +701,11 @@ class SearchSpider(scrapy.Spider):
                     retweet['pics'] = pics
                     retweet['video_url'] = video_url
                     retweet['retweet_id'] = ''
-                    yield {'weibo': retweet, 'keyword': keyword, 'city': city}
+                    # 只保存发布时间在搜索范围内的被转发微博，
+                    # 避免将任意时间的原始微博作为独立条目保存
+                    retweet_date = retweet['created_at'][:10]
+                    if self.start_date <= retweet_date <= self.end_date:
+                        yield {'weibo': retweet, 'keyword': keyword, 'city': city}
                     weibo['retweet_id'] = retweet['id']
                 weibo["ip"] = ""
                 self.logger.debug('%s', weibo)
