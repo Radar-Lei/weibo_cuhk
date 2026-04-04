@@ -8,6 +8,7 @@ import scrapy
 from scrapy.exceptions import CloseSpider
 from scrapy.http import HtmlResponse, Request
 
+from weibo.middlewares import BanDetectionMiddleware, CookieExpiryMiddleware
 from weibo.spiders import search as search_module
 from weibo.spiders.search import SearchSpider
 
@@ -61,3 +62,67 @@ def test_cookie_expired_detection():
         result = spider._validate_cookie(response)
         if hasattr(result, '__next__'):
             list(result)  # consume generator to trigger exception
+
+
+def test_cookie_expiry_middleware_closes_on_passport_redirect():
+    """SAFE-05: 运行中跳到登录页时应立即停爬。"""
+    spider = SearchSpider()
+    middleware = CookieExpiryMiddleware()
+    request = Request('https://s.weibo.com/weibo?q=test')
+    response = HtmlResponse(
+        url='https://passport.weibo.com/sso/signin',
+        request=request,
+        body=b'<html></html>',
+    )
+
+    with pytest.raises(CloseSpider) as exc_info:
+        middleware.process_response(request, response, spider)
+    assert exc_info.value.reason == 'cookie_expired'
+
+
+def test_cookie_expiry_middleware_closes_on_login_page_markers():
+    """SAFE-05: 搜索页若变成登录页内容，也应立即停爬。"""
+    spider = SearchSpider()
+    middleware = CookieExpiryMiddleware()
+    request = Request('https://s.weibo.com/weibo?q=test')
+    response = HtmlResponse(
+        url='https://s.weibo.com/weibo?q=test',
+        request=request,
+        body=(
+            '<html><head><title>微博安全登录</title></head>'
+            '<body><a href="https://passport.weibo.com/">请登录后继续</a></body></html>'
+        ).encode('utf-8'),
+        encoding='utf-8',
+    )
+
+    with pytest.raises(CloseSpider) as exc_info:
+        middleware.process_response(request, response, spider)
+    assert exc_info.value.reason == 'cookie_expired'
+
+
+def test_ban_detection_keeps_backoff_for_http_429():
+    """SAFE-05: 429 仍走退避逻辑，不应误判为 Cookie 失效。"""
+
+    class DummySettings:
+        @staticmethod
+        def getfloat(name, default):
+            return default
+
+    class DummyCrawler:
+        settings = DummySettings()
+
+    spider = SearchSpider()
+    middleware = BanDetectionMiddleware(DummyCrawler())
+    request = Request('https://s.weibo.com/weibo?q=test')
+    response = HtmlResponse(
+        url='https://s.weibo.com/weibo?q=test',
+        request=request,
+        body=b'<html></html>',
+        status=429,
+    )
+
+    processed = middleware.process_response(request, response, spider)
+
+    assert processed is response
+    assert middleware.ban_count == 1
+    assert spider.download_delay == 30

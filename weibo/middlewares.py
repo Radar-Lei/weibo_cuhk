@@ -10,6 +10,7 @@ import logging
 from fake_useragent import UserAgent
 from scrapy import signals
 from scrapy.exceptions import CloseSpider
+from scrapy.http import HtmlResponse
 
 
 class WeiboSpiderMiddleware(object):
@@ -124,6 +125,53 @@ class RandomUserAgentMiddleware:
 logger = logging.getLogger(__name__)
 
 
+class CookieExpiryMiddleware:
+    """在回调执行前检测运行中的 Cookie 失效。"""
+
+    LOGIN_PAGE_MARKERS = (
+        '微博安全登录',
+        '登录微博',
+        '请重新登录',
+        '请登录后继续',
+        'passport.weibo.com',
+    )
+
+    @classmethod
+    def from_crawler(cls, crawler):
+        return cls()
+
+    def process_response(self, request, response, spider):
+        if self._is_cookie_expired(response):
+            spider.logger.error(
+                '检测到 Cookie 已失效，停止爬虫。请更新 .env 中的 WEIBO_COOKIE 后重启。'
+            )
+            raise CloseSpider('cookie_expired')
+        return response
+
+    def _is_cookie_expired(self, response):
+        if 'passport.weibo.com' in response.url:
+            return True
+
+        location = response.headers.get('Location')
+        if location:
+            location_text = location.decode('utf-8', errors='ignore')
+            if 'passport.weibo.com' in location_text:
+                return True
+
+        if not isinstance(response, HtmlResponse):
+            return False
+
+        has_search_cards = bool(
+            response.xpath('//div[@class="card-wrap"]')
+            or response.xpath('//div[@class="card card-no-result s-pt20b40"]')
+        )
+        if has_search_cards:
+            return False
+
+        body = response.text
+        return any(marker in body for marker in self.LOGIN_PAGE_MARKERS)
+
+
 class BanDetectionMiddleware:
     """检测封禁信号并执行指数退避。"""
 
@@ -143,11 +191,6 @@ class BanDetectionMiddleware:
             is_banned = True
             logger.warning('检测到 HTTP %d，触发退避 (第 %d 次)',
                           response.status, self.ban_count + 1)
-
-        elif 'passport.weibo.com' in response.url:
-            is_banned = True
-            logger.warning('检测到登录页重定向，触发退避 (第 %d 次)',
-                          self.ban_count + 1)
 
         if is_banned:
             self.ban_count += 1

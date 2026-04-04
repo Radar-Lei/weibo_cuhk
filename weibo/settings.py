@@ -17,6 +17,7 @@ RANDOMIZE_DOWNLOAD_DELAY = True
 DOWNLOADER_MIDDLEWARES = {
     'scrapy.downloadermiddlewares.useragent.UserAgentMiddleware': None,
     'weibo.middlewares.RandomUserAgentMiddleware': 400,
+    'weibo.middlewares.CookieExpiryMiddleware': 550,
     'weibo.middlewares.BanDetectionMiddleware': 540,
 }
 
