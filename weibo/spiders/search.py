@@ -708,5 +708,9 @@ class SearchSpider(scrapy.Spider):
                         yield {'weibo': retweet, 'keyword': keyword, 'city': city}
                     weibo['retweet_id'] = retweet['id']
                 weibo["ip"] = ""
+                # 只保存发布时间在搜索范围内的主微博
+                weibo_date = weibo['created_at'][:10]
+                if weibo_date < self.start_date or weibo_date > self.end_date:
+                    continue
                 self.logger.debug('%s', weibo)
                 yield {'weibo': weibo, 'keyword': keyword, 'city': city}
