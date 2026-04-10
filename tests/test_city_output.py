@@ -8,7 +8,7 @@ from unittest.mock import MagicMock
 import pytest
 
 
-def _make_item(city='shenzhen', keyword='深圳地铁1号线', created_at='2025-11-15 14:30'):
+def _make_item(city='shenzhen', keyword='深圳 1号线', created_at='2025-11-15 14:30'):
     """构造测试用 item 字典。"""
     weibo = OrderedDict([
         ('id', '5000000000001'),

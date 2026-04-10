@@ -25,13 +25,13 @@ def test_save_and_load(tmp_path):
 
     spider = _make_spider(checkpoint_file)
     spider._completed_shards = spider._load_checkpoint()
-    spider._mark_shard_complete('shenzhen', '深圳地铁', '2025-11-01')
+    spider._mark_shard_complete('shenzhen', '深圳 1号线', '2025-11-01')
 
     # New instance should load the saved checkpoint
     spider2 = _make_spider(checkpoint_file)
     spider2._completed_shards = spider2._load_checkpoint()
 
-    assert ('shenzhen', '深圳地铁', '2025-11-01') in spider2._completed_shards
+    assert ('shenzhen', '深圳 1号线', '2025-11-01') in spider2._completed_shards
 
 
 def test_skip_completed_shards(tmp_path):

@@ -1,314 +1,291 @@
-港鐵觀塘綫
-港铁观塘线
-MTR Kwun Tong Line
-港鐵荃灣綫
-港铁荃湾线
-MTR Tsuen Wan Line
-港鐵港島綫
-港铁港岛线
-MTR Island Line
-港鐵南港島綫
-港铁南港岛线
-MTR South Island Line
-港鐵將軍澳綫
-港铁将军澳线
-MTR Tseung Kwan O Line
-港鐵東涌綫
-港铁东涌线
-MTR Tung Chung Line
-港鐵迪士尼綫
-港铁迪士尼线
-MTR Disneyland Resort Line
-港鐵機場快綫
-港铁机场快线
-Airport Express
-港鐵東鐵綫
-港铁东铁线
-MTR East Rail Line
-港鐵屯馬綫
-港铁屯马线
-MTR Tuen Ma Line
+香港 港島線
+香港 港岛线
+Hong Kong Island Line
+香港 觀塘線
+香港 观塘线
+Hong Kong Kwun Tong Line
+香港 東涌線
+香港 东涌线
+Hong Kong Tung Chung Line
+香港 南港島線
+香港 南港岛线
+Hong Kong South Island line
+香港 東鐵線
+香港 东铁线
+Hong Kong East Rail Line
+香港 荃灣線
+香港 荃湾线
+Hong Kong Tsuen Wan Line
+香港 將軍澳線
+香港 将军澳线
+Hong Kong Tseung Kwan O Line
+香港 迪士尼線
+香港 迪士尼线
+Hong Kong Disneyland Resort Line
+香港 馬鞍山線
+香港 马鞍山线
+Hong Kong Ma On Shan Line
+香港 西鐵線
+香港 西铁线
+Hong Kong West Rail Line
+香港 機場快線
+香港 机场快线
+Hong Kong Airport Express
+香港 屯馬綫
+香港 屯马线
+Hong Kong Tuen Ma Line
 
-黃埔 地鐵
-黄埔 地铁
-Whampoa MTR
-何文田 地鐵
-何文田 地铁
-Ho Man Tin MTR
-油麻地 地鐵
-油麻地 地铁
-Yau Ma Tei MTR
-旺角 地鐵
-旺角 地铁
-Mong Kok MTR
-太子 地鐵
-太子 地铁
-Prince Edward MTR
-石硤尾 地鐵
-石硖尾 地铁
-Shek Kip Mei MTR
-九龍塘 地鐵
-九龙塘 地铁
-Kowloon Tong MTR
-樂富 地鐵
-乐富 地铁
-Lok Fu MTR
-黃大仙 地鐵
-黄大仙 地铁
-Wong Tai Sin MTR
-鑽石山 地鐵
-钻石山 地铁
-Diamond Hill MTR
-彩虹 地鐵
-彩虹 地铁
-Choi Hung MTR
-九龍灣 地鐵
-九龙湾 地铁
-Kowloon Bay MTR
-牛頭角 地鐵
-牛头角 地铁
-Ngau Tau Kok MTR
-觀塘 地鐵
-观塘 地铁
-Kwun Tong MTR
-藍田 地鐵
-蓝田 地铁
-Lam Tin MTR
-中環 地鐵
-中环 地铁
-Central MTR
-金鐘 地鐵
-金钟 地铁
-Admiralty MTR
-尖沙咀 地鐵
-尖沙咀 地铁
-Tsim Sha Tsui MTR
-佐敦 地鐵
-佐敦 地铁
-Jordan MTR
-深水埗 地鐵
-深水埗 地铁
-Sham Shui Po MTR
-長沙灣 地鐵
-长沙湾 地铁
-Cheung Sha Wan MTR
-荔枝角 地鐵
-荔枝角 地铁
-Lai Chi Kok MTR
-美孚 地鐵
-美孚 地铁
-Mei Foo MTR
-荔景 地鐵
-荔景 地铁
-Lai King MTR
-葵芳 地鐵
-葵芳 地铁
-Kwai Fong MTR
-葵興 地鐵
-葵兴 地铁
-Kwai Hing MTR
-大窩口 地鐵
-大窝口 地铁
-Tai Wo Hau MTR
-荃灣 地鐵
-荃湾 地铁
-Tsuen Wan MTR
-堅尼地城 地鐵
-坚尼地城 地铁
-Kennedy Town MTR
-香港大學 地鐵
-香港大学 地铁
-HKU MTR
-西營盤 地鐵
-西营盘 地铁
-Sai Ying Pun MTR
-上環 地鐵
-上环 地铁
-Sheung Wan MTR
-灣仔 地鐵
-湾仔 地铁
-Wan Chai MTR
-銅鑼灣 地鐵
-铜锣湾 地铁
-Causeway Bay MTR
-天后 地鐵
-天后 地铁
-Tin Hau MTR
-炮台山 地鐵
-炮台山 地铁
-Fortress Hill MTR
-北角 地鐵
-北角 地铁
-North Point MTR
-鰂魚涌 地鐵
-鲗鱼涌 地铁
-Quarry Bay MTR
-太古 地鐵
-太古 地铁
-Tai Koo MTR
-西灣河 地鐵
-西湾河 地铁
-Sai Wan Ho MTR
-筲箕灣 地鐵
-筲箕湾 地铁
-Shau Kei Wan MTR
-杏花邨 地鐵
-杏花邨 地铁
-Heng Fa Chuen MTR
-柴灣 地鐵
-柴湾 地铁
-Chai Wan MTR
-海洋公園 地鐵
-海洋公园 地铁
-Ocean Park MTR
-黃竹坑 地鐵
-黄竹坑 地铁
-Wong Chuk Hang MTR
-利東 地鐵
-利东 地铁
-Lei Tung MTR
-海怡半島 地鐵
-海怡半岛 地铁
-South Horizons MTR
-油塘 地鐵
-油塘 地铁
-Yau Tong MTR
-調景嶺 地鐵
-调景岭 地铁
-Tiu Keng Leng MTR
-將軍澳 地鐵
-将军澳 地铁
-Tseung Kwan O MTR
-坑口 地鐵
-Hang Hau MTR
-寶琳 地鐵
-宝琳 地铁
-Po Lam MTR
-康城 地鐵
-康城 地铁
-LOHAS Park MTR
-香港 地鐵
-香港 地铁
-Hong Kong MTR
-九龍 地鐵
-九龙 地铁
-Kowloon MTR
-奧運 地鐵
-奥运 地铁
-Olympic MTR
-南昌 地鐵
-南昌 地铁
-Nam Cheong MTR
-青衣 地鐵
-青衣 地铁
-Tsing Yi MTR
-欣澳 地鐵
-欣澳 地铁
-Sunny Bay MTR
-東涌 地鐵
-Tung Chung MTR
-迪士尼 地鐵
-迪士尼 地铁
-Disneyland Resort MTR
-博覽館 地鐵
-博览馆 地铁
-AsiaWorld-Expo MTR
-機場 地鐵
-Airport MTR
-會展 地鐵
-会展 地铁
-Exhibition Centre MTR
-紅磡 地鐵
-红磡 地铁
-Hung Hom MTR
-旺角東 地鐵
-旺角东 地铁
-Mong Kok East MTR
-大圍 地鐵
-大围 地铁
-Tai Wai MTR
-沙田 地鐵
-Sha Tin MTR
-火炭 地鐵
-火炭 地铁
-Fo Tan MTR
-大學 地鐵
-大学 地铁
-University MTR
-大埔墟 地鐵
-大埔墟 地铁
-Tai Po Market MTR
-太和 地鐵
-Tai Wo MTR
-粉嶺 地鐵
-粉岭 地铁
-Fanling MTR
-上水 地鐵
-上水 地铁
-Sheung Shui MTR
-羅湖 地鐵
-Lo Wu MTR
-落馬洲 地鐵
-落马洲 地铁
-Lok Ma Chau MTR
-屯門 地鐵
-屯门 地铁
-Tuen Mun MTR
-兆康 地鐵
-兆康 地铁
-Siu Hong MTR
-天水圍 地鐵
-天水围 地铁
-Tin Shui Wai MTR
-朗屏 地鐵
-朗屏 地铁
-Long Ping MTR
-元朗 地鐵
-元朗 地铁
-Yuen Long MTR
-錦上路 地鐵
-锦上路 地铁
-Kam Sheung Road MTR
-荃灣西 地鐵
-荃湾西 地铁
-Tsuen Wan West MTR
-柯士甸 地鐵
-柯士甸 地铁
-Austin MTR
-尖東 地鐵
-尖东 地铁
-East Tsim Sha Tsui MTR
-土瓜灣 地鐵
-土瓜湾 地铁
-To Kwa Wan MTR
-宋皇臺 地鐵
-宋皇台 地铁
-Sung Wong Toi MTR
-啟德 地鐵
-启德 地铁
-Kai Tak MTR
-顯徑 地鐵
-显径 地铁
-Hin Keng MTR
-車公廟 地鐵
-Che Kung Temple MTR
-沙田圍 地鐵
-沙田围 地铁
-Sha Tin Wai MTR
-第一城 地鐵
-第一城 地铁
-City One MTR
-石門 地鐵
-石门 地铁
-Shek Mun MTR
-大水坑 地鐵
-大水坑 地铁
-Tai Shui Hang MTR
-恆安 地鐵
-恒安 地铁
-Heng On MTR
-馬鞍山 地鐵
-Ma On Shan MTR
-烏溪沙 地鐵
-乌溪沙 地铁
-Wu Kai Sha MTR
+香港 上水站
+Hong Kong Sheung Shui MTR station
+香港 上環站
+香港 上环站
+Hong Kong Sheung Wan MTR station
+香港 中環站
+香港 中环站
+Hong Kong Central MTR station
+香港 九龍塘站
+香港 九龙塘站
+Hong Kong Kowloon Tong MTR station
+香港 九龍灣站
+香港 九龙湾站
+Hong Kong Kowloon Bay MTR station
+香港 九龍站
+香港 九龙站
+Hong Kong Kowloon MTR station
+香港 亞洲國際博覽館站
+香港 亚洲国际博览馆站
+Hong Kong AsiaWorld-Expo
+香港 佐敦站
+Hong Kong Jordan MTR station
+香港 何文田站
+Hong Kong Ho Man Tin
+香港 元朗站
+Hong Kong Yuen Long MTR station
+香港 兆康站
+Hong Kong Siu Hong MTR station
+香港 利東站
+香港 利东站
+Hong Kong Lei Tung
+香港 北角站
+Hong Kong North Point MTR station
+香港 南昌站
+Hong Kong Nam Cheong MTR station
+香港 啟德站
+香港 启德站
+Hong Kong Kai Tak Station
+香港 土瓜灣站
+香港 土瓜湾站
+Hong Kong To Kwa Wan Station
+香港 坑口站
+Hong Kong Hang Hau MTR station
+香港 堅尼地城站
+香港 坚尼地城站
+Hong Kong Kennedy Town
+香港 大圍站
+香港 大围站
+Hong Kong Tai Wai MTR station
+香港 大埔墟站
+Hong Kong Tai Po Market MTR station
+香港 大學站
+香港 大学站
+Hong Kong University MTR station
+香港 大水坑
+Hong Kong Tai Shui Hang MTR station
+香港 大窩口站
+香港 大窝口站
+Hong Kong Tai Wo Hau MTR station
+香港 天后站
+Hong Kong Tin Hau MTR station
+香港 天水圍站
+香港 天水围站
+Hong Kong Tin Shui Wai MTR station
+香港 太古站
+Hong Kong Tai Koo MTR station
+香港 太和站
+Hong Kong Tai Wo MTR station
+香港 太子站
+Hong Kong Prince Edward MTR station
+香港 奧運站
+香港 奥运站
+Hong Kong Olympic MTR station
+香港 宋皇臺站
+香港 宋皇台站
+Hong Kong Sung Wong Toi Station
+香港 寶琳站
+香港 宝琳站
+Hong Kong Po Lam MTR station
+香港 將軍澳站
+香港 将军澳站
+Hong Kong Tseung Kwan O MTR station
+香港 尖東站
+香港 尖东站
+Hong Kong East Tsim Sha Tsui MTR station
+香港 尖沙咀站
+Hong Kong Tsim Sha Tsui MTR station
+香港 屯門站
+香港 屯门站
+Hong Kong Tuen Mun MTR station
+香港 康城站
+Hong Kong LOHAS Park MTR station
+香港 彩虹站
+Hong Kong Choi Hung MTR station
+香港 恒安站
+Hong Kong Heng On MTR station
+香港 旺角東站
+香港 旺角东站
+Hong Kong Mong Kok East MTR station
+香港 旺角站
+Hong Kong Mong Kok MTR station
+香港 朗屏站
+Hong Kong Long Ping MTR station
+香港 杏花邨站
+Hong Kong Heng Fa Chuen MTR station
+香港 東涌站
+香港 东涌站
+Hong Kong Tung Chung MTR station
+香港 柯士甸站
+Hong Kong Austin MTR station
+香港 柴灣站
+香港 柴湾站
+Hong Kong Chai Wan MTR station
+香港 樂富站
+香港 乐富站
+Hong Kong Lok Fu MTR station
+香港 機場站
+香港 机场站
+Hong Kong Airport
+香港 欣澳站
+Hong Kong Sunny Bay MTR station
+香港 沙田圍站
+香港 沙田围站
+Hong Kong Sha Tin Wai MTR station
+香港 沙田站
+Hong Kong Sha Tin MTR station
+香港 油塘站
+Hong Kong Yau Tong MTR station
+香港 油麻地站
+Hong Kong Yau Ma Tei MTR station
+香港 海怡半島站
+香港 海怡半岛站
+Hong Kong South Horizons
+香港 海洋公園站
+香港 海洋公园站
+Hong Kong Ocean Park
+香港 深水埗站
+Hong Kong Sham Shui Po MTR station
+香港 灣仔站
+香港 湾仔站
+Hong Kong Wan Chai MTR station
+香港 火炭站
+Hong Kong Fo Tan MTR station
+香港 炮台山站
+Hong Kong Fortress Hill MTR station
+香港 烏溪沙站
+香港 乌溪沙站
+Hong Kong Wu Kai Sha MTR station
+香港 牛頭角站
+香港 牛头角站
+Hong Kong Ngau Tau Kok MTR station
+香港 石硤尾站
+香港 石硖尾站
+Hong Kong Shek Kip Mei MTR station
+香港 石門站
+香港 石门站
+Hong Kong Shek Mun MTR station
+香港 第一城站
+Hong Kong City One MTR station
+香港 筲箕灣站
+香港 筲箕湾站
+Hong Kong Shau Kei Wan MTR station
+香港 粉嶺站
+香港 粉岭站
+Hong Kong Fanling MTR station
+香港 紅磡站
+香港 红磡站
+Hong Kong Hung Hom MTR station
+香港 羅湖站
+香港 罗湖站
+Hong Kong Lo Wu MTR station
+香港 美孚站
+Hong Kong Mei Foo MTR station
+香港 荃灣站
+香港 荃湾站
+Hong Kong Tsuen Wan MTR station
+香港 荃灣西站
+香港 荃湾西站
+Hong Kong Tsuen Wan West MTR station
+香港 荔景站
+Hong Kong Lai King MTR station
+香港 荔枝角站
+Hong Kong Lai Chi Kok MTR station
+香港 落馬洲站
+香港 落马洲站
+Hong Kong Lok Ma Chau MTR station
+香港 葵興站
+香港 葵兴站
+Hong Kong Kwai Hing MTR station
+香港 葵芳站
+Hong Kong Kwai Fong MTR station
+香港 藍田站
+香港 蓝田站
+Hong Kong Lam Tin MTR station
+香港 西灣河站
+香港 西湾河站
+Hong Kong Sai Wan Ho MTR station
+香港 西營盤站
+香港 西营盘站
+Hong Kong Sai Yin Pun
+香港 觀塘站
+香港 观塘站
+Hong Kong Kwun Tong MTR station
+香港 調景嶺站
+香港 调景岭站
+Hong Kong Tiu Keng Leng MTR station
+香港 車公廟站
+香港 车公庙站
+Hong Kong Che Kung Temple MTR station
+香港 迪士尼站
+Hong Kong Disneyland Resort MTR station
+香港 金鐘站
+香港 金钟站
+Hong Kong Admiralty MTR station
+香港 銅鑼灣站
+香港 铜锣湾站
+Hong Kong Causeway Bay MTR station
+香港 錦上路站
+香港 锦上路站
+Hong Kong Kam Sheung Road MTR station
+香港 鑽石山站
+香港 钻石山站
+Hong Kong Diamond Hill MTR station
+香港 長沙灣站
+香港 长沙湾站
+Hong Kong Cheung Sha Wan MTR station
+香港 青衣站
+Hong Kong Tsing Yi MTR station
+香港 顯徑站
+香港 显径站
+Hong Kong Hin Keng Station
+香港 香港大學站
+香港 香港大学站
+Hong Kong HKU
+香港 香港站
+Hong Kong MTR station
+香港 馬場站
+香港 马场站
+Hong Kong Racecourse
+香港 馬鞍山站
+香港 马鞍山站
+Hong Kong Ma On Shan MTR station
+香港 鰂魚涌站
+香港 鲗鱼涌站
+Hong Kong Quarry Bay MTR station
+香港 黃埔站
+香港 黄埔站
+Hong Kong Whampoa
+香港 黃大仙站
+香港 黄大仙站
+Hong Kong Wong Tai Sin MTR station
+香港 黃竹坑站
+香港 黄竹坑站
+Hong Kong Wong Chuk Hang
