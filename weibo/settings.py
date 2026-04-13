@@ -11,7 +11,7 @@ NEWSPIDER_MODULE = 'weibo.spiders'
 COOKIES_ENABLED = False
 TELNETCONSOLE_ENABLED = False
 LOG_LEVEL = 'INFO'
-DOWNLOAD_DELAY = 15
+DOWNLOAD_DELAY = 10
 RANDOMIZE_DOWNLOAD_DELAY = True
 
 DOWNLOADER_MIDDLEWARES = {
@@ -20,6 +20,13 @@ DOWNLOADER_MIDDLEWARES = {
     'weibo.middlewares.CookieExpiryMiddleware': 550,
     'weibo.middlewares.BanDetectionMiddleware': 540,
 }
+
+EXTENSIONS = {
+    'weibo.middlewares.StalledCrawlExtension': 500,
+}
+# 停滞检测：每 60 秒检查一次，连续 5 次无新页面则停止（共 5 分钟）
+STALL_CHECK_INTERVAL = 60
+STALL_MAX_COUNT = 5
 
 RETRY_HTTP_CODES = [500, 502, 503, 504, 522, 524, 408, 429]
 RETRY_TIMES = 3
@@ -41,8 +48,6 @@ ITEM_PIPELINES = {
 KEYWORD_LIST = 'keyword_list.txt'
 # 城市关键词配置（优先于 KEYWORD_LIST）
 CITY_KEYWORDS = {
-    'shenzhen': 'keywords_shenzhen.txt',
-    'guangzhou': 'keywords_guangzhou.txt',
     'hongkong': 'keywords_hongkong.txt',
 }
 WEIBO_TYPE = 0
@@ -51,7 +56,7 @@ REGION = ['全部']
 # 搜索的起始日期，为yyyy-mm-dd形式，搜索结果包含该日期
 START_DATE = '2025-11-01'
 # 搜索的终止日期，为yyyy-mm-dd形式，搜索结果包含该日期
-END_DATE = '2026-01-31'
+END_DATE = '2026-03-31'
 # 建议数值大小设置在40到50之间。
 FURTHER_THRESHOLD = 46
 # 图片文件存储路径

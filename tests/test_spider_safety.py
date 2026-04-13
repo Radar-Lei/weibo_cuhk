@@ -8,7 +8,7 @@ import scrapy
 from scrapy.exceptions import CloseSpider
 from scrapy.http import HtmlResponse, Request
 
-from weibo.middlewares import BanDetectionMiddleware, CookieExpiryMiddleware
+from weibo.middlewares import BanDetectionMiddleware, CookieExpiryMiddleware, StalledCrawlExtension
 from weibo.spiders import search as search_module
 from weibo.spiders.search import SearchSpider
 
@@ -126,3 +126,82 @@ def test_ban_detection_keeps_backoff_for_http_429():
     assert processed is response
     assert middleware.ban_count == 1
     assert spider.download_delay == 30
+
+
+def test_stalled_crawl_extension_closes_after_max_stall():
+    """停滞检测：连续 N 次检查无新页面时应关闭爬虫。"""
+
+    class DummyStats:
+        def __init__(self):
+            self._values = {'response_received_count': 100}
+
+        def get_value(self, key, default=0):
+            return self._values.get(key, default)
+
+    class DummyEngine:
+        def __init__(self):
+            self.closed_reason = None
+
+        def close_spider(self, spider, reason):
+            self.closed_reason = reason
+
+    class DummyCrawler:
+        def __init__(self):
+            self.stats = DummyStats()
+            self.engine = DummyEngine()
+
+        class settings:
+            @staticmethod
+            def getint(name, default):
+                return default
+
+    crawler = DummyCrawler()
+    ext = StalledCrawlExtension(crawler, check_interval=60, max_stall_count=3)
+    spider = SearchSpider()
+
+    # 模拟连续 3 次检查无新页面
+    ext.last_response_count = 100
+    for _ in range(2):
+        ext._check_stall(spider)
+        assert crawler.engine.closed_reason is None  # 未到阈值
+
+    ext._check_stall(spider)
+    assert crawler.engine.closed_reason == 'stalled_crawl'
+
+
+def test_stalled_crawl_extension_resets_on_progress():
+    """停滞检测：有新页面时应重置计数。"""
+
+    class DummyStats:
+        def __init__(self):
+            self.count = 100
+
+        def get_value(self, key, default=0):
+            return self.count
+
+    class DummyEngine:
+        def __init__(self):
+            self.closed_reason = None
+
+        def close_spider(self, spider, reason):
+            self.closed_reason = reason
+
+    class DummyCrawler:
+        def __init__(self):
+            self.stats = DummyStats()
+            self.engine = DummyEngine()
+
+    crawler = DummyCrawler()
+    ext = StalledCrawlExtension(crawler, check_interval=60, max_stall_count=3)
+    spider = SearchSpider()
+
+    ext.last_response_count = 100
+    ext._check_stall(spider)
+    ext._check_stall(spider)
+    assert ext.stall_count == 2
+
+    # 模拟有新页面
+    crawler.stats.count = 150
+    ext._check_stall(spider)
+    assert ext.stall_count == 0
+    assert crawler.engine.closed_reason is None

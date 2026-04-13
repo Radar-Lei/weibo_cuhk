@@ -11,6 +11,7 @@ from fake_useragent import UserAgent
 from scrapy import signals
 from scrapy.exceptions import CloseSpider
 from scrapy.http import HtmlResponse
+from twisted.internet import task
 
 
 class WeiboSpiderMiddleware(object):
@@ -170,6 +171,55 @@ class CookieExpiryMiddleware:
 
         body = response.text
         return any(marker in body for marker in self.LOGIN_PAGE_MARKERS)
+
+
+class StalledCrawlExtension:
+    """检测爬虫长时间无新页面抓取（如运行中 Cookie 过期）并自动停止。"""
+
+    def __init__(self, crawler, check_interval, max_stall_count):
+        self.crawler = crawler
+        self.check_interval = check_interval
+        self.max_stall_count = max_stall_count
+        self.stall_count = 0
+        self.last_response_count = 0
+        self._task = None
+
+    @classmethod
+    def from_crawler(cls, crawler):
+        check_interval = crawler.settings.getint('STALL_CHECK_INTERVAL', 60)
+        max_stall_count = crawler.settings.getint('STALL_MAX_COUNT', 5)
+        ext = cls(crawler, check_interval, max_stall_count)
+        crawler.signals.connect(ext.spider_opened, signal=signals.spider_opened)
+        crawler.signals.connect(ext.spider_closed, signal=signals.spider_closed)
+        return ext
+
+    def spider_opened(self, spider):
+        self._task = task.LoopingCall(self._check_stall, spider)
+        self._task.start(self.check_interval, now=False)
+
+    def spider_closed(self, spider):
+        if self._task and self._task.running:
+            self._task.stop()
+
+    def _check_stall(self, spider):
+        current_count = self.crawler.stats.get_value('response_received_count', 0)
+        if current_count > 0 and current_count == self.last_response_count:
+            self.stall_count += 1
+            minutes = self.stall_count * self.check_interval // 60
+            spider.logger.warning(
+                '爬虫已连续 %d 分钟无新页面抓取 (已抓取 %d 页)',
+                minutes, current_count,
+            )
+            if self.stall_count >= self.max_stall_count:
+                spider.logger.error(
+                    '爬虫已停滞 %d 分钟，可能是 Cookie 过期或被封禁。'
+                    '请更新 .env 中的 WEIBO_COOKIE 后重启。',
+                    self.max_stall_count * self.check_interval // 60,
+                )
+                self.crawler.engine.close_spider(spider, 'stalled_crawl')
+        else:
+            self.stall_count = 0
+            self.last_response_count = current_count
 
 
 class BanDetectionMiddleware:
